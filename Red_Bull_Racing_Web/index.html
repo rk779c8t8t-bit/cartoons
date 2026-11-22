@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05091a">
+<title>Oracle Red Bull Racing — презентация</title>
+<link rel="stylesheet" href="vendor/swiper-bundle.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SVG-символы: оригинальная эмблема проекта (не является товарным знаком команды) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="emblem" viewBox="0 0 200 200">
+      <circle cx="100" cy="86" r="58" fill="#FFC906"/>
+      <path d="M14 126 H186 L174 150 H2 Z" fill="#E8002D"/>
+      <path d="M44 160 H198 L190 174 H36 Z" fill="#1E41FF"/>
+      <text x="100" y="104" font-family="Russo One, Impact, sans-serif" font-size="50" fill="#0b1638" text-anchor="middle">RBR</text>
+    </symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="fx"></canvas>
+
+<div id="viewport">
+<div id="stage">
+
+  <!-- ============ 1. ИНТРО ============ -->
+  <section class="slide s1" data-title="Вступление">
+    <img class="bg" src="assets/img/intro_car.jpg" alt="Болид Red Bull Racing RB22 на трассе">
+    <div class="shade full"></div>
+    <div class="shade vignette"></div>
+    <div class="beam" style="left:10%"></div>
+    <div class="beam red" style="left:70%"></div>
+    <div class="speedlines"></div>
+    <div class="flare"></div>
+    <div class="center">
+      <svg class="emblem"><use href="#emblem"/></svg>
+      <div class="oracle">ORACLE</div>
+      <div class="mega"><span class="w1">RED BULL</span> <span class="red w2">RACING</span></div>
+      <div class="tag">Формула 1 · с <b>2005</b> года · Милтон-Кинс, Великобритания</div>
+    </div>
+    <div class="hint">→ далее</div>
+    <div class="blackout"></div>
+  </section>
+
+  <!-- ============ 2. ИСТОРИЯ ============ -->
+  <section class="slide s2" data-title="История команды">
+    <div class="glow-blue" style="left:-300px;top:-300px"></div>
+    <div class="photo" id="histPhoto"></div>
+    <div class="slide-head">
+      <div class="kicker">2004 — 2026</div>
+      <h2 class="h-title"><span class="split"><span>История</span></span><br><span class="split"><span class="outline">команды</span></span></h2>
+    </div>
+    <div class="event" id="histEvent"><div class="yr"></div><h3></h3><p></p></div>
+    <div class="timeline" id="timeline"><div class="axis"><i></i></div></div>
+    <div class="autoplay" id="histHint">Нажмите на год, чтобы открыть событие</div>
+  </section>
+
+  <!-- ============ 3. ЛЕГЕНДЫ ============ -->
+  <section class="slide s3" data-title="Легендарные гонщики">
+    <div class="glow-red" style="right:-300px;top:-400px"></div>
+    <div class="grid-bg"></div>
+    <div class="slide-head">
+      <div class="kicker">Пилоты, создавшие историю</div>
+      <h2 class="h-title"><span class="split"><span>Легендарные</span></span> <span class="split"><span class="accent">гонщики</span></span></h2>
+    </div>
+    <div class="cards" id="legendCards"></div>
+    <div class="also">Также за команду выступали: <b>Кристиан Клин, Витантонио Льюцци, Роберт Дорнбос, Даниил Квят, Пьер Гасли, Александр Албон, Лиам Лоусон, Юки Цунода</b>.</div>
+  </section>
+
+  <!-- ============ 4. СОСТАВ 2026 ============ -->
+  <section class="slide s4" data-title="Состав 2026">
+    <img class="bg" src="assets/img/s4_bg.jpg" alt="">
+    <div class="slide-head">
+      <div class="kicker">Сезон 2026</div>
+      <h2 class="h-title"><span class="split"><span>Современные</span></span> <span class="split"><span class="outline">пилоты</span></span></h2>
+    </div>
+    <div class="pair">
+      <article class="r-card">
+        <div class="big">3</div>
+        <div class="ph"><img src="assets/img/drv_verstappen_2026.jpg" alt="Макс Ферстаппен"></div>
+        <div class="stripe"></div>
+        <div class="txt">
+          <div class="no">#3</div>
+          <div class="fn">Макс</div>
+          <div class="ln">Ферстаппен</div>
+          <div class="nat">Нидерланды · 29 лет</div>
+          <dl>
+            <div><dt>Титулы</dt><dd>4-кратный чемпион мира (2021–2024)</dd></div>
+            <div><dt>Победы за команду</dt><dd>71 — по итогам сезона 2025</dd></div>
+            <div><dt>В Red Bull Racing</dt><dd>с 2016 года · сменил №1 на №3 в 2026-м</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="r-card">
+        <div class="big">6</div>
+        <div class="ph"><img src="assets/img/drv_hadjar_2026.jpg" alt="Исак Хаджар"></div>
+        <div class="stripe"></div>
+        <div class="txt">
+          <div class="no">#6</div>
+          <div class="fn">Исак</div>
+          <div class="ln">Хаджар</div>
+          <div class="nat">Франция · 22 года</div>
+          <dl>
+            <div><dt>Дебют в Формуле 1</dt><dd>2025 — Racing Bulls</dd></div>
+            <div><dt>Первый подиум</dt><dd>3-е место, Гран-при Нидерландов 2025</dd></div>
+            <div><dt>В Red Bull Racing</dt><dd>с 2026 года — сменил Юки Цуноду</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+    <div class="footer">
+      <span>Руководитель команды: <b>Лоран Мекис</b></span>
+      <span>Резервный пилот: <b>Юки Цунода</b></span>
+      <span>Болид: <b>RB22</b> · силовая установка <b>Red Bull Ford</b></span>
+    </div>
+    <div class="src" style="bottom:20px">Состав подтверждён Red Bull Racing и Formula1.com (2 декабря 2025)</div>
+  </section>
+
+  <!-- ============ 5. БОЛИДЫ ============ -->
+  <section class="slide s5" data-title="Болиды Red Bull">
+    <div class="glow-blue" style="left:30%;top:-500px"></div>
+    <div class="slide-head">
+      <div class="kicker">Эволюция · 2005 — 2026</div>
+      <h2 class="h-title"><span class="split"><span>Болиды</span></span> <span class="split"><span class="accent">Red Bull</span></span></h2>
+    </div>
+    <div class="swiper" id="carSwiper"><div class="swiper-wrapper" id="carSlides"></div></div>
+    <button class="arrow prev" aria-label="Предыдущий болид"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arrow next" aria-label="Следующий болид"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="thumbs" id="carThumbs"></div>
+  </section>
+
+  <!-- ============ 6. ТЕХНОЛОГИИ ============ -->
+  <section class="slide s6" data-title="Технологии болида">
+    <div class="grid-bg"></div>
+    <div class="glow-blue" style="left:200px;top:200px"></div>
+    <div class="slide-head">
+      <div class="kicker">Инженерия скорости</div>
+      <h2 class="h-title"><span class="split"><span>Технологии</span></span> <span class="split"><span class="outline">болида</span></span></h2>
+    </div>
+    <div class="blueprint" id="blueprint"></div>
+    <div class="panel" id="techPanel">
+      <div class="pimg"><img alt=""></div>
+      <div class="pn"></div><h3></h3><p></p><div class="stat"></div>
+    </div>
+    <div class="legend" id="techLegend"></div>
+  </section>
+
+  <!-- ============ 7. ДОСТИЖЕНИЯ ============ -->
+  <section class="slide s7" data-title="Главные достижения">
+    <img class="bg" src="assets/img/s7_bg.jpg" alt="">
+    <div class="slide-head">
+      <div class="kicker">Цифры команды</div>
+      <h2 class="h-title"><span class="split"><span>Главные</span></span> <span class="split"><span class="accent">достижения</span></span></h2>
+    </div>
+    <div class="stats">
+      <div class="stat-card y"><div class="n" data-count="6">0</div><div class="l">Кубков конструкторов</div><div class="s">2010–2013, 2022, 2023</div></div>
+      <div class="stat-card y"><div class="n" data-count="8">0</div><div class="l">Титулов пилотов</div><div class="s">Феттель ×4, Ферстаппен ×4</div></div>
+      <div class="stat-card r"><div class="n" data-count="130">0</div><div class="l">Побед</div><div class="s">первая — Гран-при Китая 2009</div></div>
+      <div class="stat-card"><div class="n" data-count="111">0</div><div class="l">Поул-позиций</div><div class="s">последний в 2025 — Абу-Даби</div></div>
+      <div class="stat-card"><div class="n" data-count="297">0</div><div class="l">Подиумов</div><div class="s">с 2005 по 2025 год</div></div>
+      <div class="stat-card"><div class="n" data-count="418">0</div><div class="l">Гран-при</div><div class="s">21 сезон: 2005–2025</div></div>
+    </div>
+    <div class="titles">
+      <div><span class="k">Кубок конструкторов</span><span class="chip">2010</span><span class="chip">2011</span><span class="chip">2012</span><span class="chip">2013</span><span class="chip">2022</span><span class="chip">2023</span></div>
+      <div><span class="k">Чемпионы мира</span><span class="chip r">Феттель 2010</span><span class="chip r">2011</span><span class="chip r">2012</span><span class="chip r">2013</span><span class="chip r">Ферстаппен 2021</span><span class="chip r">2022</span><span class="chip r">2023</span><span class="chip r">2024</span></div>
+    </div>
+    <div class="chart" id="winsChart">
+      <h4>Победы по сезонам</h4>
+      <div class="cap">2005–2025 · всего 130 · ★ — год титула конструкторов</div>
+      <svg viewBox="0 0 590 440" id="winsSvg"></svg>
+      <div class="tip"></div>
+    </div>
+    <div class="stamp"><i></i>Статистика по итогам сезона 2025 — на 7 декабря 2025 г. (после Гран-при Абу-Даби). Результаты сезона 2026 не учтены.</div>
+  </section>
+
+  <!-- ============ 8. МОМЕНТЫ ============ -->
+  <section class="slide s8" data-title="Легендарные моменты">
+    <div class="feature" id="momFeature"></div>
+    <div class="slide-head">
+      <div class="kicker">Хроника побед</div>
+      <h2 class="h-title"><span class="split"><span>Легендарные</span></span><br><span class="split"><span class="outline">моменты</span></span></h2>
+    </div>
+    <div class="cap" id="momCap"><div class="yr"></div><div class="pl"></div><h3></h3><p></p></div>
+    <div class="list" id="momList"></div>
+  </section>
+
+  <!-- ============ 9. ПИТ-СТОП ============ -->
+  <section class="slide s9" data-title="Пит-стоп">
+    <img class="bg" src="assets/img/s9_bg.jpg" alt="Механики Red Bull Racing на пит-стопе">
+    <div class="glow-red" style="left:-200px;bottom:-400px"></div>
+    <div class="slide-head">
+      <div class="kicker">Две секунды, которые решают гонку</div>
+      <h2 class="h-title"><span class="split"><span>Пит</span></span><span class="split"><span class="accent">-стоп</span></span></h2>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>1,82 с</b><span>Мировой рекорд Red Bull: Гран-при Бразилии 2019, болид Ферстаппена. Рекорд продержался до 2023 года.</span></div>
+      <div class="fact"><b>≈ 20 механиков</b><span>Каждый отвечает за одну операцию: домкраты, гайковёрты, снятие и установка колёс, стабилизация болида.</span></div>
+      <div class="fact"><b>0,1 с = 8 м</b><span>На скорости 300 км/ч десятая доля секунды — это 8 метров трассы. Медленный пит-стоп отдаёт позицию сопернику.</span></div>
+    </div>
+    <div class="box" id="pitBox">
+      <svg viewBox="0 0 1060 720" id="pitSvg"></svg>
+      <div class="phase" id="pitPhase">Пит-лейн</div>
+      <div class="lights" id="pitLights"><i></i><i></i><i></i></div>
+      <div class="timer" id="pitTimer">0.00<small> с</small></div>
+      <div class="legend9"><span><i style="background:#1e41ff"></i>механики</span><span><i style="background:#ffc906"></i>новые шины</span><span><i style="background:#e8002d"></i>домкраты</span></div>
+      <button class="replay" id="pitReplay">↻ Повторить</button>
+    </div>
+  </section>
+
+  <!-- ============ 10. ФИНАЛ ============ -->
+  <section class="slide s10" data-title="Финал">
+    <img class="bg" src="assets/img/final_car.jpg" alt="Болид Red Bull Racing на высокой скорости">
+    <div class="shade full"></div>
+    <div class="shade vignette"></div>
+    <div class="speedlines"></div>
+    <div class="built"></div>
+    <div class="sub">ORACLE RED BULL <span class="red">RACING</span></div>
+    <div class="fade"></div>
+    <div class="endcard">
+      <svg class="emblem"><use href="#emblem"/></svg>
+      <div class="wm">Red Bull <span>Racing</span></div>
+      <div class="thanks">Спасибо за внимание</div>
+      <button class="again" data-action="restart">↺ Смотреть заново</button>
+      <button class="cr" data-action="credits">Источники фотографий и данных</button>
+    </div>
+  </section>
+
+  <div id="wipe"><b></b><b></b><b></b><b></b></div>
+</div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="progress"><i></i></div>
+<div class="hud-top">
+  <div class="hud-brand"><svg><use href="#emblem"/></svg><span>Oracle Red Bull Racing</span></div>
+  <div class="hud-title" id="hudTitle"></div>
+  <div class="hud-count"><b id="hudCur">01</b> / <span id="hudTot">10</span></div>
+</div>
+<nav class="hud" id="hud" aria-label="Управление презентацией">
+  <button data-action="restart" title="Начать заново (Home)"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+  <button data-action="prev" title="Назад (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="dots" id="dots"></div>
+  <button data-action="next" title="Вперёд (→ / Пробел)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="sep"></span>
+  <button data-action="sound" id="soundBtn" title="Звук вкл/выкл (M)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+  <button data-action="fullscreen" title="Полный экран (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button data-action="credits" title="Источники (C)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+</nav>
+<div id="rotate">Поверните устройство горизонтально для лучшего просмотра</div>
+
+<div id="start">
+  <div class="inner">
+    <svg class="emb"><use href="#emblem"/></svg>
+    <h1>Oracle Red Bull Racing</h1>
+    <p>Анимированная презентация о команде Формулы 1. Для лучшего впечатления включите звук и полноэкранный режим.</p>
+    <button class="go" id="startBtn">▶ Начать со звуком</button>
+    <button class="silent" id="startSilent">Начать без звука</button>
+    <div class="keys">← → / Пробел — слайды · F — полный экран · M — звук · Home — сначала</div>
+  </div>
+</div>
+
+<div id="credits" role="dialog" aria-label="Источники">
+  <button class="close" data-action="credits" aria-label="Закрыть">×</button>
+  <h2>Источники</h2>
+  <p>Фотографии — Wikimedia Commons, свободные лицензии (CC BY / CC BY-SA / CC0); авторы указаны ниже. Статистика: Formula1.com, StatsF1, официальные материалы Red Bull Racing. Музыка и звуковые эффекты синтезированы специально для проекта (royalty-free). Эмблема «RBR» — оригинальная графика проекта, не товарный знак команды.</p>
+  <ol id="creditList"></ol>
+</div>
+
+<audio id="aMusic" src="assets/audio/music_loop.mp3" preload="auto" loop></audio>
+<audio id="aEngine" src="assets/audio/engine_start.mp3" preload="auto"></audio>
+<audio id="aWhoosh" src="assets/audio/whoosh.mp3" preload="auto"></audio>
+<audio id="aGear" src="assets/audio/gear_shift.mp3" preload="auto"></audio>
+<audio id="aImpact" src="assets/audio/impact.mp3" preload="auto"></audio>
+<audio id="aGun" src="assets/audio/pit_gun.mp3" preload="auto"></audio>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/swiper-bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/credits.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/slides.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
