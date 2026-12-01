@@ -29,3 +29,11 @@ npm run studio    # предпросмотр
 
 Обложки альбомов нарисованы как стилизованные объекты, а не копии оригиналов.
 Коммерческие треки не используются.
+
+Финальный файл: `out/EMINEM_THE_LEGEND_final.mp4` — после рендера цветовой диапазон
+приведён к yuv420p (tv range), громкость нормализована до −15 LUFS:
+
+```bash
+ffmpeg -i out/render.mp4 -vf "scale=in_range=full:out_range=tv,format=yuv420p" -c:v libx264 -crf 19 \
+  -movflags +faststart -af "loudnorm=I=-15:TP=-1.5:LRA=11" -c:a aac -b:a 192k out/EMINEM_THE_LEGEND_final.mp4
+```

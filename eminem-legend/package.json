@@ -5,7 +5,7 @@
   "description": "EMINEM — THE LEGEND: animated biography short (Remotion, 1080x1920, 30fps)",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render EminemLegend out/eminem-the-legend.mp4 --codec=h264 --audio-codec=aac --crf=18 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+    "render": "remotion render EminemLegend out/render.mp4 --codec=h264 --audio-codec=aac --crf=18 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
     "music": "python3 scripts/make_music.py"
   },
   "dependencies": {
