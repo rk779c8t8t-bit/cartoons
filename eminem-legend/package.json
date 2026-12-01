@@ -1,0 +1,22 @@
+{
+  "name": "eminem-legend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EMINEM — THE LEGEND: animated biography short (Remotion, 1080x1920, 30fps)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render EminemLegend out/eminem-the-legend.mp4 --codec=h264 --audio-codec=aac --crf=18 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+    "music": "python3 scripts/make_music.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@fontsource/oswald": "5.3.0",
+    "remotion": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
