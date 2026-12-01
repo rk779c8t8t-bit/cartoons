@@ -197,7 +197,7 @@ const buildChunks = (): Chunk[] => {
 };
 const CHUNKS = buildChunks();
 
-export const Captions: React.FC<{offset?: number; top?: number}> = ({offset = 0, top = 1110}) => {
+export const Captions: React.FC<{offset?: number; top?: number}> = ({offset = 0, top = 1590}) => {
 	const frame = useCurrentFrame();
 	const t = frame / FPS - offset;
 	const chunk = CHUNKS.find((c) => t >= c.s - 0.05 && t < c.e);

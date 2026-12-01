@@ -162,9 +162,9 @@ export const S3Shady: React.FC<{t0: number}> = ({t0}) => {
 					<div style={{fontSize: 140, color: RED, textShadow, transform: `scale(${interpolate(frame, [fName, fName + 6], [1.8, 1], clamp)}) rotate(-3deg)`, lineHeight: 1.1}}>SLIM SHADY</div>
 				) : null}
 			</div>
-			<Stamp text="БЕЗУМНЫЙ" at={L(W('безумного,'))} x={240} y={1500} rot={-10} size={62} color={GOLD} />
-			<Stamp text="ДЕРЗКИЙ" at={L(W('дерзкого'))} x={840} y={1430} rot={8} size={62} color={GOLD} />
-			<Stamp text="ПРОВОКАЦИОННЫЙ" at={L(W('провокационного'))} x={540} y={1640} rot={-3} size={62} color={GOLD} />
+			<Stamp text="БЕЗУМНЫЙ" at={L(W('безумного,'))} x={240} y={1250} rot={-10} size={62} color={GOLD} />
+			<Stamp text="ДЕРЗКИЙ" at={L(W('дерзкого'))} x={840} y={1320} rot={8} size={62} color={GOLD} />
+			<Stamp text="ПРОВОКАЦИОННЫЙ" at={L(W('провокационного'))} x={540} y={1440} rot={-3} size={62} color={GOLD} />
 		</AbsoluteFill>
 	);
 };

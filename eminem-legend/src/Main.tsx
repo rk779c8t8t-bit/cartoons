@@ -40,6 +40,8 @@ export const Main: React.FC = () => (
 			</Sequence>
 		))}
 		<FilmLook />
+		{/* soft dark band so lower captions stay readable without covering the picture */}
+		<AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(0,0,0,0) 76%, rgba(0,0,0,0.5) 84%, rgba(0,0,0,0.5) 90%, rgba(0,0,0,0) 96%)', pointerEvents: 'none'}} />
 		<Captions />
 		{/* voiceover: untouched — original speed, no trimming */}
 		<Audio src={staticFile('audio/voiceover.mp3')} volume={1} />

@@ -69,7 +69,7 @@ export const S1Hook: React.FC = () => {
 						return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: y, height: 10 + (i % 3) * 14, background: 'rgba(255,255,255,0.18)', transform: `translateX(${Math.sin(frame + i) * 40}px)`}} />;
 					})}
 					<AbsoluteFill style={{background: `rgba(20,16,30,${rewind * 0.45})`}} />
-					<div style={{position: 'absolute', top: 1480, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 90, color: '#fff', opacity: 0.85 * Math.min(1, rewind * 3), letterSpacing: 6}}>
+					<div style={{position: 'absolute', top: 1380, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 90, color: '#fff', opacity: 0.85 * Math.min(1, rewind * 3), letterSpacing: 6}}>
 						◀◀ REWIND
 					</div>
 				</AbsoluteFill>
