@@ -1,0 +1,26 @@
+{
+  "name": "eminem-the-legend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EMINEM — THE LEGEND: animated 9:16 biography built around the provided voiceover (Remotion)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "audio": "bash scripts/build_audio.sh",
+    "render": "remotion render src/index.ts EminemLegend out/eminem_legend_final.mp4 --codec h264 --audio-codec aac --crf 18",
+    "render:preview": "remotion render src/index.ts EminemPreview out/eminem_legend_preview.mp4 --codec h264 --audio-codec aac --crf 20",
+    "srt": "node scripts/make_srt.mjs"
+  },
+  "dependencies": {
+    "@fontsource/oswald": "^5.1.0",
+    "@fontsource/permanent-marker": "^5.1.0",
+    "@fontsource/rubik-mono-one": "^5.1.0",
+    "@remotion/cli": "4.0.242",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

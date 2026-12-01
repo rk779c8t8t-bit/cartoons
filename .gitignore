@@ -1,0 +1,5 @@
+node_modules/
+out/*.mp4
+!out/eminem_legend_final.mp4
+!out/eminem_legend_preview.mp4
+.DS_Store
