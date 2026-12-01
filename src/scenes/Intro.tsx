@@ -34,7 +34,7 @@ const IntroHate: ShotFn = ({t}) => {
       </Layer>
       {/* politician on TV */}
       <Layer z={4}>
-        <Place x={250} y={520} t={t} at={tPol} rot={-5}>
+        <Place x={250} y={560} t={t} at={tPol} rot={-5}>
           <TV t={t} w={340} banner="«ЭТА МУЗЫКА ОПАСНА!»">
             <div style={{position: 'absolute', inset: 0, background: '#4a6a9a'}} />
             <Character look="man" t={t} x={150} y={330} scale={0.42} talking face="angry" pose="point" shadow={false} />
@@ -42,13 +42,13 @@ const IntroHate: ShotFn = ({t}) => {
           </TV>
         </Place>
         {/* banned stamp on a CD */}
-        <Place x={820} y={560} t={t} at={tBan - 0.1} rot={10}>
+        <Place x={820} y={600} t={t} at={tBan - 0.1} rot={10}>
           <div style={{position: 'relative', width: 300, height: 300}}>
             <div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: 'conic-gradient(#d9dde6, #9aa3b5, #eef0f5, #a8b0c0, #d9dde6)', border: `7px solid ${C.ink}`}} />
             <div style={{position: 'absolute', inset: '40%', borderRadius: '50%', background: '#1d1b26'}} />
           </div>
         </Place>
-        <Place x={820} y={560} t={t} at={tBan + 0.08} rot={-14} scale={1.0}>
+        <Place x={820} y={600} t={t} at={tBan + 0.08} rot={-14} scale={1.0}>
           <Stamp text="ЗАПРЕЩЕНО" size={60} />
         </Place>
       </Layer>
@@ -59,7 +59,7 @@ const IntroHate: ShotFn = ({t}) => {
 
 const PHONES = [
   {x: 170, y: 640, s: 'WITHOUT ME'}, {x: 900, y: 600, s: 'LOSE YOURSELF'}, {x: 150, y: 1060, s: 'STAN'},
-  {x: 930, y: 1040, s: 'MOCKING-BIRD'}, {x: 330, y: 420, s: 'THE REAL SLIM SHADY'}, {x: 760, y: 360, s: 'SING FOR THE MOMENT'},
+  {x: 930, y: 1040, s: 'MOCKING-BIRD'}, {x: 330, y: 500, s: 'THE REAL SLIM SHADY'}, {x: 760, y: 480, s: 'SING FOR THE MOMENT'},
   {x: 120, y: 1320, s: 'NOT AFRAID'}, {x: 960, y: 1330, s: 'TILL I COLLAPSE'},
 ];
 
@@ -93,9 +93,9 @@ const IntroStory: ShotFn = ({t, a}) => {
       <Street t={t} pan={(t - a) * 420} y={1400} />
       {/* identical grey people walking one way… */}
       {t > tFit - 0.2 && (
-        <Layer z={2} style={{opacity: clamp((t - tFit + 0.2) / 0.4)}}>
+        <Layer z={2} style={{opacity: clamp((t - tFit + 0.2) / 0.4), filter: 'grayscale(1) brightness(0.8)'}}>
           {[0, 1, 2, 3, 4, 5].map((i) => (
-            <Character key={i} look="man" t={t} x={crowdX(i)} y={1320} scale={0.5} pose="walk" face="neutral" flip tint="#7c7d8c" shadow={false} blink={false} />
+            <Character key={i} look="man" t={t} x={crowdX(i)} y={1320} scale={0.5} pose="walk" face="neutral" flip shadow={false} blink={false} />
           ))}
         </Layer>
       )}

@@ -3,6 +3,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {SHOTS, DATE_CARDS, ShotCfg} from './data/SceneConfig';
 import {CameraMovement} from './components/CameraMovement';
 import {Subtitle} from './components/Subtitle';
+import {HookTitle} from './components/HookTitle';
 import {DateCard, LocationPill, YearBadge} from './components/YearBadge';
 import {Grain} from './components/Background';
 import {Voiceover} from './audio/Voiceover';
@@ -79,6 +80,7 @@ export const Main: React.FC<{offset?: number; audio?: boolean}> = ({offset = 0, 
       {y && <YearBadge year={y.year} t={t} since={since} />}
       {shot.place && <LocationPill text={shot.place} t={t} since={placeSince} />}
       {DATE_CARDS.map((d) => <DateCard key={d.year} year={d.text} label={d.label} t={t} at={cue(d.year, d.near)} />)}
+      <HookTitle t={t} />
       <Subtitle t={t} />
       {fadeEnd > 0 && <AbsoluteFill style={{background: '#000', opacity: fadeEnd * 0.85}} />}
 

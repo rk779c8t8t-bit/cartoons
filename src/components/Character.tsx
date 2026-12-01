@@ -145,7 +145,7 @@ export const Character: React.FC<CharacterProps> = ({
   const sc = scale * k;
   const S = 400 * sc;
   // blink every ~3.3s for 0.12s
-  const bt = (t + seed * 1.3) % 3.3;
+  const bt = (t + seed * 1.3 + 1.1) % 3.3; // offset so nobody blinks on frame 0 (thumbnail)
   const closed = blink && bt < 0.12;
 
   // skeleton
