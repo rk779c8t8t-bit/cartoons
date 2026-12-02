@@ -5,7 +5,10 @@ html,body{margin:0;background:#000}
 .layer,.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .txt{position:absolute;left:50%;white-space:nowrap;font-family:Oswald;font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:1px;
   text-shadow:0 6px 0 rgba(0,0,0,.55),0 0 30px rgba(0,0,0,.8)}
-.txt .w{display:inline-block;margin:0 .12em;transform-origin:50% 60%}
+.txt .w{display:inline-block;transform-origin:50% 60%;margin:0 .12em}
+.txt.cap{background:rgba(10,9,16,.72);padding:.12em .35em .1em;border:3px solid #0d0c12;box-shadow:0 8px 0 rgba(0,0,0,.4)}
+.txt.alias{position:absolute}
+.strike{position:absolute;left:-4%;top:50%;height:.13em;width:0;background:#e2322b;transform:rotate(-4deg);box-shadow:0 3px 0 rgba(0,0,0,.5)}
 .badge{top:70px;transform-origin:50% 50%}
 .tape{display:inline-block;font-size:84px;color:#141018;padding:8px 34px 4px;background:#f2cf5b;text-shadow:none;
   clip-path:polygon(0 8%,4% 0,9% 6%,15% 1%,22% 5%,30% 0,38% 4%,47% 1%,55% 6%,63% 0,72% 5%,80% 1%,88% 6%,95% 0,100% 7%,98% 50%,100% 93%,94% 100%,86% 95%,77% 100%,68% 94%,58% 99%,49% 95%,40% 100%,31% 95%,22% 100%,13% 94%,5% 100%,0 92%,2% 50%);
@@ -14,21 +17,34 @@ html,body{margin:0;background:#000}
 #grain{mix-blend-mode:overlay;opacity:.16;background-size:540px 960px}
 #fade{background:#000}
 </style>
-<script src="lib.js"></script><script src="character.js"></script><script src="timings.js"></script><script src="text.js"></script>
+<script src="lib.js"></script><script src="character.js"></script><script src="timings.js"></script><script src="art.js"></script><script src="text.js"></script>
+<script>window.SCENES=[];</script>
 <script src="scenes/s1_intro.js"></script>
+<script src="scenes/s2_child.js"></script>
+<script src="scenes/s3_steps.js"></script>
+<script src="scenes/s4_rnb.js"></script>
+<script src="scenes/s5_pop.js"></script>
+<script src="scenes/s6_final.js"></script>
+<script src="swipe.js"></script>
 </head><body><div id="stage"></div>
 <script>
 const stage=document.getElementById('stage');
 for(const s of SCENES) s.init(stage);
+SWIPE.init(stage);
 TEXTLAYER.init(stage);
 const paper=document.createElement('div');paper.className='layer';paper.id='paper';paper.style.backgroundImage=`url(${L.makeNoise(540,960,3,40,900)})`;stage.appendChild(paper);
 const grain=document.createElement('div');grain.className='layer';grain.id='grain';grain.style.backgroundImage=`url(${L.makeNoise(540,960,9,90,0)})`;stage.appendChild(grain);
 const fade=document.createElement('div');fade.className='layer';fade.id='fade';stage.appendChild(fade);
 window.render=(t)=>{
-  for(const s of SCENES){const on=t>=s.t0&&t<s.t1+1e-6;s.show(on);if(on)s.update(t-s.t0);}
+  for(const s of SCENES){
+    const xin=s.xin||0, on=t>=s.t0-xin && t<s.t1+1e-6, r=s.root();
+    r.style.display=on?'block':'none';
+    if(on){ if(!s.ownFade) r.style.opacity=xin?L.clamp((t-(s.t0-xin))/xin):1; s.update(t); }
+  }
+  SWIPE.update(t);
   TEXTLAYER.update(t);
   const f=Math.floor(t*30);grain.style.backgroundPosition=`${(f*137)%540}px ${(f*271)%960}px`;
-  fade.style.opacity=Math.max(0,1-t/0.5, (t-(TIMINGS.duration-1.2))/1.2);
+  fade.style.opacity=Math.max(0,1-t/0.5,(t-TIMINGS.final.fadeStart)/(TIMINGS.duration-0.25-TIMINGS.final.fadeStart));
 };
 window.ready=document.fonts.ready.then(()=>{render(0);return true});
 const q=new URLSearchParams(location.search);if(q.has('t'))window.ready.then(()=>render(+q.get('t')));

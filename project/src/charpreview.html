@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><script src="character.js"></script></head><body style="margin:0;background:#556">
+<svg width="2000" height="1100" viewBox="0 0 2000 1100" id="s"></svg><script>const P=Platina;let h='';
+const v=[{pose:'mic',expr:'sing',headphones:true},{walk:0.8},{walk:2.4},{age:'kid',walk:1,colors:{hood:'#2c3e66',hoodSh:'#1f2c4a',hoodHi:'#3b5285'}},{age:'kid',expr:'happy'},{pose:'wave',expr:'happy'},{headphones:true,expr:'closed'}];
+v.forEach((o,i)=>h+=`<g transform="translate(${150+i*270} 1080) scale(.95)">${P.draw(o)}</g>`);document.getElementById('s').innerHTML=h;</script></body></html>

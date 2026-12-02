@@ -112,6 +112,30 @@
     return s;
   }
 
+  function micArm(hb) {
+    // right arm bent up, mic held just below the mouth (drawn over the head)
+    const arm = 'M146 -730 Q196 -640 160 -600 Q110 -590 62 -700';
+    return `<path d="${arm}" fill="none" stroke="${C.ink}" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${arm}" fill="none" stroke="${C.hood}" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(0 ${hb * 0.6})">
+      <g transform="rotate(28 40 -740)">
+        <rect x="26" y="-800" width="28" height="110" rx="10" fill="#2c2c34" ${S}/>
+        <ellipse cx="40" cy="-812" rx="30" ry="34" fill="#7d8290" ${S}/>
+        <path d="M14 -824 L66 -824 M12 -810 L68 -810 M16 -796 L64 -796" stroke="#4a4e58" stroke-width="3"/>
+        <circle cx="30" cy="-828" r="6" fill="#fff" opacity=".6"/>
+      </g>
+      <circle cx="58" cy="-716" r="28" fill="${C.skin}" ${S}/>
+      <path d="M36 -726 Q50 -736 70 -730" fill="none" stroke="${C.skinSh}" stroke-width="5" stroke-linecap="round"/>
+      </g>`;
+  }
+
+  function headphones() {
+    return `<path d="M-128 -900 Q-140 -1090 0 -1094 Q140 -1090 128 -900" fill="none" stroke="${C.ink}" stroke-width="22" stroke-linecap="round"/>
+      <path d="M-128 -900 Q-140 -1090 0 -1094 Q140 -1090 128 -900" fill="none" stroke="#3a3a46" stroke-width="12" stroke-linecap="round"/>
+      <rect x="-156" y="-930" width="46" height="84" rx="18" fill="#2a2a34" ${S}/><rect x="110" y="-930" width="46" height="84" rx="18" fill="#2a2a34" ${S}/>
+      <rect x="-150" y="-916" width="10" height="56" rx="5" fill="${C.red}"/><rect x="140" y="-916" width="10" height="56" rx="5" fill="${C.red}"/>`;
+  }
+
   function sneaker(x, flip) {
     const f = flip ? -1 : 1;
     return `<g transform="translate(${x} 0) scale(${f} 1)">
@@ -132,17 +156,8 @@
 
   function arm(side, pose, br) {
     const x = side * 158;
-    if (pose === 'mic' && side === 1) {
-      return `<path d="M${x - 26} -740 Q${x + 40} -700 ${x + 20} -620 Q${x - 10} -560 ${x - 70} -600 L${x - 92} -640 Q${x - 40} -650 ${x - 30} -690Z" fill="${C.hood}" ${S}/>
-        <circle cx="${x - 92}" cy="${-622}" r="26" fill="${C.skin}" ${S}/>
-        <rect x="${x - 104}" y="${-720}" width="24" height="96" rx="8" fill="#2c2c34" ${S} transform="rotate(-18 ${x - 92} -640)"/>
-        <ellipse cx="${x - 112}" cy="${-730}" rx="26" ry="30" fill="#6d7280" ${S} transform="rotate(-18 ${x - 92} -640)"/>
-        <path d="M${x - 130} -742 L${x - 94} -742 M${x - 132} -728 L${x - 92} -728 M${x - 130} -714 L${x - 94} -714" stroke="#3a3e48" stroke-width="3" transform="rotate(-18 ${x - 92} -640)"/>`;
-    }
-    if (pose === 'wave' && side === 1) {
-      return `<path d="M${x - 22} -740 Q${x + 40} -760 ${x + 70} -840 L${x + 110} -900 L${x + 140} -880 L${x + 104} -820 Q${x + 70} -700 ${x + 10} -640Z" fill="${C.hood}" ${S}/>
-        <circle cx="${x + 128}" cy="${-910}" r="28" fill="${C.skin}" ${S}/>`;
-    }
+    if (pose === 'mic' && side === 1) return '';
+    if (pose === 'wave' && side === 1) return '';
     if (pose === 'pockets') {
       return `<path d="M${x - side * 22} -748 Q${x + side * 26} -700 ${x + side * 18} -560 L${x - side * 26} -500 L${x - side * 60} -520 L${x - side * 30} -580 Q${x - side * 26} -680 ${x - side * 34} -720Z" fill="${C.hood}" ${S}/>`;
     }
@@ -156,11 +171,17 @@
     const br = o.breathe || 0;
     const pose = o.pose || 'idle';
     let s = '';
-    // legs (baggy pants)
-    s += `<path d="M-120 -470 L-128 -60 L-12 -60 L-6 -380 L6 -380 L12 -60 L128 -60 L120 -470Z" fill="${C.pants}" ${S}/>`;
-    s += `<path d="M-90 -300 Q-70 -250 -96 -200 M78 -330 Q60 -280 84 -230 M-70 -150 Q-50 -120 -76 -96 M60 -160 Q44 -120 70 -100" fill="none" stroke="${C.pantsSh}" stroke-width="6" stroke-linecap="round"/>`;
-    s += `<path d="M-6 -380 L-12 -60 M6 -380 L12 -60" stroke="${C.ink}" stroke-width="5"/>`;
-    s += sneaker(-70, true) + sneaker(70, false);
+    // legs (baggy pants); o.walk = phase in radians → alternating steps
+    const wk = o.walk === undefined ? null : o.walk;
+    const lift = (side) => wk === null ? 0 : Math.max(0, Math.sin(wk + (side > 0 ? Math.PI : 0))) * 34;
+    const swing = (side) => wk === null ? 0 : Math.cos(wk + (side > 0 ? Math.PI : 0)) * 10;
+    s += `<path d="M-120 -470 L120 -470 L112 -380 L-112 -380Z" fill="${C.pants}" ${S}/>`;
+    for (const sd of [-1, 1]) {
+      const ly = -lift(sd), lx = swing(sd);
+      s += `<path d="M${sd * 4} -400 L${sd * 120} -470 L${sd * 128 + lx} ${-60 + ly} L${sd * 12 + lx} ${-60 + ly} Z" fill="${C.pants}" ${S}/>`;
+      s += `<path d="M${sd * 84} -300 Q${sd * 66} -250 ${sd * 90} -200 M${sd * 70 + lx} ${-150 + ly} Q${sd * 50 + lx} ${-120 + ly} ${sd * 74 + lx} ${-96 + ly}" fill="none" stroke="${C.pantsSh}" stroke-width="6" stroke-linecap="round"/>`;
+      s += `<g transform="translate(${lx} ${ly})">${sneaker(sd * 70, sd < 0)}</g>`;
+    }
     // hoodie torso
     const sy = -770 - br * 6;
     s += `<g>`;
@@ -174,7 +195,7 @@
     // chest print — small red tag
     s += `<rect x="40" y="${sy + 96}" width="58" height="22" rx="3" fill="${C.red}" stroke="${C.ink}" stroke-width="3"/>`;
     s += `<path d="M-40 ${sy + 40} L-46 ${sy + 120} M40 ${sy + 40} L46 ${sy + 120}" stroke="#d8d6ce" stroke-width="4.5" stroke-linecap="round"/>`;
-    s += chain(0, sy + 34);
+    if (!o.noChain) s += chain(0, sy + 34);
     s += arm(1, pose, br);
     s += `</g>`;
     // neck
@@ -221,9 +242,23 @@
     if (o.view === 'back') return back(o);
     if (o.view === 'side') return side(o);
     const kid = o.age === 'kid';
-    let s = body(o);
-    const hb = (o.headBob || 0) - (o.breathe || 0) * 6;
-    s += `<g transform="translate(0 ${hb}) rotate(${o.headTilt || 0} 0 -790)">` + head(o, 0, -900, kid) + `</g>`;
+    const saved = {};
+    if (o.colors) for (const k in o.colors) { saved[k] = C[k]; C[k] = o.colors[k]; }
+    let s;
+    if (kid) {
+      // kid: shorter body, same head (slightly bigger relative), no chain
+      s = `<g transform="scale(.8 .64)">${body(Object.assign({}, o, { noChain: true }))}</g>`;
+    } else s = body(o);
+    const hb = (o.headBob || 0) - (o.breathe || 0) * 6 + (kid ? 290 : 0) + (o.walk !== undefined ? -Math.abs(Math.sin(o.walk)) * 10 : 0);
+    s += `<g transform="translate(0 ${hb}) rotate(${o.headTilt || 0} 0 -790)${kid ? ' translate(0 -790) scale(.92) translate(0 790)' : ''}">` + head(o, 0, -900, kid) + (o.headphones ? headphones() : '') + `</g>`;
+    if (o.pose === 'mic') s += micArm(hb);
+    if (o.pose === 'wave') {
+      const w = Math.sin(o.waveT || 0) * 14;
+      const arm = `M140 -730 Q220 -760 ${236 + w} -880 Q${244 + w} -930 ${250 + w * 1.6} -990`;
+      s += `<path d="${arm}" fill="none" stroke="${C.ink}" stroke-width="62" stroke-linecap="round"/><path d="${arm}" fill="none" stroke="${C.hood}" stroke-width="52" stroke-linecap="round"/>
+        <circle cx="${252 + w * 1.7}" cy="-1010" r="30" fill="${C.skin}" ${S}/>`;
+    }
+    for (const k in saved) C[k] = saved[k];
     return s;
   }
 

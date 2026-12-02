@@ -1,14 +1,16 @@
 # ПЛАТИНА — биографический мультфильм (9:16, 1080×1920, 30 fps, H.264)
 
-Статус: **готово вступление 0:00–0:10 (превью на утверждение)**. Остальные сцены — после утверждения.
+Статус: **полная версия 90 с с озвучкой ElevenLabs**.
 
 ## Что где
-- `deliverables/preview_intro_10s.mp4` — превью вступления с музыкой и SFX (без голоса).
-- `deliverables/preview_intro_10s_no_music_no_voice.mp4` — версия без музыки и озвучки (только атмосфера + эффекты).
-- `deliverables/stems_intro/` — отдельные дорожки: `music.wav`, `ambience.wav`, `sfx.wav` (озвучка — внешний файл).
-- `deliverables/character_model_sheet.png` — модель персонажа: 4 ракурса, эмоции, позы.
-- `deliverables/TIMINGS.md` — тайминги сцен и событий.
-- `project/` — исходный проект (всё рисуется кодом: SVG + JS, без фото/3D).
+- `deliverables/PLATINA_full_90s.mp4` — финальный ролик: озвучка + музыка + атмосфера + эффекты.
+- `deliverables/PLATINA_90s_no_music_no_voice.mp4` — версия без музыки и озвучки (атмосфера + эффекты).
+- `deliverables/PLATINA_90s_no_voice.mp4` — без голоса (для замены озвучки).
+- `deliverables/stems/` — 4 отдельные дорожки по 90 с: `voice.wav`, `music.wav`, `ambience.wav`, `sfx.wav`.
+- `deliverables/character_model_sheet.png` — модель персонажа.
+- `deliverables/TIMINGS.md` — тайминги сцен, надписей и звуков.
+- `deliverables/preview_intro_*` — первое превью вступления (старая версия, до озвучки).
+- `project/` — исходный проект. `project/assets/voice_elevenlabs.mp3` — исходная озвучка, `voice_words.json` — её пословная разметка.
 
 ## Как это устроено
 - `project/src/character.js` — единая модель героя (все сцены используют её → внешний вид не «плывёт»).
@@ -21,13 +23,16 @@
 ## Сборка
 ```bash
 cd project
-node tools/export_timings.js
-node tools/render.js --from 0 --to 10 --out out/video_intro_silent.mp4
-python3 tools/gen_audio.py --to 10
-tools/mix.sh out/video_intro_silent.mp4 out/preview_intro_10s.mp4            # без голоса
-tools/mix.sh out/video_intro_silent.mp4 out/final.mp4 path/to/elevenlabs.wav  # с озвучкой
+node tools/export_timings.js                         # timings.js → out/timings.json
+node tools/render.js --from 0 --to 90 --out out/video_full_silent.mp4   # ~15 мин, 4 потока
+python3 tools/gen_audio.py                           # music / ambience / sfx стемы
+tools/place_voice.sh assets/voice_elevenlabs.mp3     # озвучка на таймлайн (+1.9 с)
+tools/mix.sh out/video_full_silent.mp4 out/final.mp4 full      # с голосом
+tools/mix.sh out/video_full_silent.mp4 out/nomusic.mp4 nomusic # без музыки и голоса
 ```
-Просмотр отдельного кадра: открыть `project/src/index.html?t=3.5` в браузере.
+**Замена озвучки:** `tools/place_voice.sh новый_файл.wav [сдвиг]` → `tools/mix.sh … full`. Если реплики сдвинулись,
+поправить числа в `src/timings.js` и перерендерить видео.
+Просмотр кадра: `project/src/index.html?t=36.5` в браузере.
 
 ## Музыка
 Трек «Иней!» использован только как ориентир по настроению. Лицензии на оригинал нет, поэтому

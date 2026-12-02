@@ -110,7 +110,7 @@
     s += oldPoster(442, 1090, 196, 250, '#5a3a48', 2, 'КОНЦЕРТ', 2);
     s += oldPoster(632, 1076, 206, 270, '#3c4c66', -2.5, 'РИГА', 3);
     s += oldPoster(456, 1360, 360, 220, '#6a5a3a', 1, 'ВЕЧЕР МУЗЫКИ', 4);
-    s += `<g id="i_poster"></g>`;
+    s += `<g id="i_ingot"></g><g id="i_poster"></g>`;
     s += `</g>`;
     s += `<rect id="i_cylsh" x="${x0}" y="${yTop}" width="${x1 - x0}" height="${yBot - yTop}" fill="url(#i_cyl)" pointer-events="none"/>`;
     // base
@@ -169,6 +169,25 @@
     return s;
   }
 
+  // «не драгоценный металл» — a platinum-ingot poster that gets crossed out, then covered by the hero poster
+  function ingotPoster(t) {
+    const k = backOut(prog(t, T.ingot, T.ingot + 0.3)), x = PX + PW / 2, y = PY + PH / 2;
+    let s = `<g transform="translate(${x} ${y}) scale(${0.6 + 0.4 * k}) translate(${-x} ${-y})" opacity="${clamp(k * 3)}">`;
+    s += `<defs><linearGradient id="i_met" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".45" stop-color="#a7adb9"/><stop offset=".55" stop-color="#e6e9ef"/><stop offset="1" stop-color="#7c8290"/></linearGradient></defs>`;
+    s += `<rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" fill="#2a2f3c" stroke="#0b0a12" stroke-width="4"/>`;
+    s += `<path d="M${x - 130} ${y + 70} L${x + 130} ${y + 70} L${x + 96} ${y - 30} L${x - 96} ${y - 30}Z" fill="url(#i_met)" stroke="#0b0a12" stroke-width="5"/>`;
+    s += `<path d="M${x - 96} ${y - 30} L${x + 96} ${y - 30} L${x + 80} ${y - 60} L${x - 80} ${y - 60}Z" fill="#eef1f6" stroke="#0b0a12" stroke-width="5"/>`;
+    s += `<text x="${x}" y="${y + 46}" font-family="Oswald" font-weight="700" font-size="64" text-anchor="middle" fill="#4a505c">Pt</text>`;
+    const sh = ((t - T.ingot) * 1.3) % 1.6; // moving shine
+    s += `<path d="M${x - 140 + sh * 260} ${y + 70} l40 0 l-30 -130 l-30 0Z" fill="#fff" opacity=".55"/>`;
+    s += `<text x="${x}" y="${PY + 80}" font-family="Oswald" font-weight="700" font-size="54" text-anchor="middle" fill="#d9dde6">ПЛАТИНА</text>`;
+    s += `<text x="${x}" y="${PY + 120}" font-family="Oswald" font-weight="500" font-size="26" text-anchor="middle" fill="#9aa1ae">ДРАГОЦЕННЫЙ МЕТАЛЛ · 78</text>`;
+    // red X stamp on «металл»
+    const xk = easeOut(prog(t, 5.05, 5.25));
+    if (xk > 0) s += `<g opacity="${xk}" transform="translate(${x} ${y + 30}) scale(${lerp(1.6, 1, xk)}) rotate(-8)"><path d="M-130 -130 L130 130 M130 -130 L-130 130" stroke="#e2322b" stroke-width="30" stroke-linecap="round"/></g>`;
+    return s + '</g>';
+  }
+
   // Riga old town at dawn — the poster "becomes" scene 2
   function riga(x, y, w, h, t) {
     const by = y + h * 0.84; // roofline base
@@ -222,7 +241,7 @@
     el = {
       far: root.querySelector('#i_far'), mid: root.querySelector('#i_mid'), colwrap: root.querySelector('#i_colwrap'),
       col: root.querySelector('#i_col'), refl: root.querySelector('#i_refl'), charwrap: root.querySelector('#i_charwrap'), char: root.querySelector('#i_char'),
-      poster: root.querySelector('#i_poster'), rain: root.querySelector('#i_rain').getContext('2d'), flash: root.querySelector('#i_flash'),
+      poster: root.querySelector('#i_poster'), ingot: root.querySelector('#i_ingot'), rain: root.querySelector('#i_rain').getContext('2d'), flash: root.querySelector('#i_flash'),
       turb: root.querySelector('#i_turb'), disp: root.querySelector('#i_disp'), cone: root.querySelector('.i_cone'), bulb: root.querySelector('.i_bulb'),
       grade: root.querySelector('#i_grade'), cylsh: root.querySelector('#i_cylsh'),
     };
@@ -242,7 +261,7 @@
     s *= 1 + 0.004 * Math.max(0, t - T.pushEnd); // keep creeping after the push
     // impact shakes
     let sx = 0, sy = 0;
-    for (const [t0, amp] of [[T.title, 22], [T.poster + 0.25, 9], [T.sub, 6]]) {
+    for (const [t0, amp] of [[T.title, 22], [T.poster + 0.25, 9], [T.sub, 6], [5.05, 5]]) {
       const k = t - t0;
       if (k > 0 && k < 0.45) { const a = amp * Math.exp(-k * 9); sx += Math.sin(k * 90) * a; sy += Math.cos(k * 77) * a; }
     }
@@ -255,12 +274,15 @@
 
   function charState(t) {
     const st = { breathe: (Math.sin(t * Math.PI * 2 / 3.2) + 1) / 2, expr: 'neutral', look: 0, blink: 0, headTilt: 0, headBob: 0 };
-    for (const b of [1.1, 4.7, 7.9]) { const k = (t - b) / 0.16; if (k > 0 && k < 1) st.blink = 1 - Math.abs(k * 2 - 1); }
-    if (t >= T.title && t < T.poster - 0.1) {
+    for (const b of [1.1, 7.2, 9.1]) { const k = (t - b) / 0.16; if (k > 0 && k < 1) st.blink = 1 - Math.abs(k * 2 - 1); }
+    if (t >= T.title && t < T.no) {
       st.expr = 'surprised';
       const k = t - T.title; st.headBob = -16 * Math.exp(-k * 6) * Math.cos(k * 18);
-    } else if (t >= T.poster - 0.1 && t < T.sub - 0.2) {
-      st.look = easeOut(prog(t, T.poster - 0.1, T.poster + 0.3)); st.headTilt = 4 * st.look; st.expr = 'neutral';
+    } else if (t >= T.no && t < T.ingot) {
+      // «Нет…» — shakes his head
+      const k = t - T.no; st.headTilt = 7 * Math.sin(k * Math.PI * 5) * Math.exp(-k * 1.5); st.expr = 'smirk'; st.blink = k < 0.5 ? 0.6 : 0;
+    } else if (t >= T.ingot && t < T.sub - 0.2) {
+      st.look = easeOut(prog(t, T.ingot, T.ingot + 0.3)); st.headTilt = 4 * st.look; st.expr = t > T.ingot + 1.0 ? 'neutral' : 'surprised';
     } else if (t >= T.sub - 0.2) {
       st.look = 1 - easeOut(prog(t, T.sub - 0.2, T.sub + 0.2)); st.headTilt = 4 * st.look; st.expr = 'smirk';
     }
@@ -286,8 +308,9 @@
     const sc = pk < 1 ? lerp(1.18, 1, easeOut(pk)) : 1;
     el.poster.setAttribute('transform', `rotate(${rot} 640 600) translate(640 600) scale(${sc}) translate(-640 -600)`);
     el.poster.innerHTML = heroPoster(pk, rigaMix, t);
+    el.ingot.innerHTML = t >= T.ingot && t < T.poster + 0.4 ? ingotPoster(t) : '';
     // lamp flicker
-    const fl = (t > 2.6 && t < 2.75) || (t > 6.3 && t < 6.36) ? 0.25 : 1;
+    const fl = (t > 2.6 && t < 2.75) || (t > 8.3 && t < 8.36) ? 0.25 : 1;
     el.cone.setAttribute('opacity', 0.5 * fl); el.bulb.setAttribute('opacity', fl);
     // vignette eases off as we dive into the poster
     el.cylsh.setAttribute('opacity', 1 - rigaMix);
@@ -302,5 +325,5 @@
   }
 
   window.SCENES = window.SCENES || [];
-  window.SCENES.push({ name: 'intro', t0: 0, t1: 10, init, update, show: (v) => (root.style.display = v ? 'block' : 'none') });
+  window.SCENES.push({ name: 'intro', t0: 0, t1: 11.9, init, update, root: () => root, ownFade: true });
 })();
