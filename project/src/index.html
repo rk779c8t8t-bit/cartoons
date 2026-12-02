@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#07070d}
+.layer,.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.txt{position:absolute;left:50%;white-space:nowrap;font-family:Oswald;font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:1px;
+  text-shadow:0 6px 0 rgba(0,0,0,.55),0 0 30px rgba(0,0,0,.8)}
+.txt .w{display:inline-block;margin:0 .12em;transform-origin:50% 60%}
+.badge{top:70px;transform-origin:50% 50%}
+.tape{display:inline-block;font-size:84px;color:#141018;padding:8px 34px 4px;background:#f2cf5b;text-shadow:none;
+  clip-path:polygon(0 8%,4% 0,9% 6%,15% 1%,22% 5%,30% 0,38% 4%,47% 1%,55% 6%,63% 0,72% 5%,80% 1%,88% 6%,95% 0,100% 7%,98% 50%,100% 93%,94% 100%,86% 95%,77% 100%,68% 94%,58% 99%,49% 95%,40% 100%,31% 95%,22% 100%,13% 94%,5% 100%,0 92%,2% 50%);
+  box-shadow:inset 0 0 30px rgba(120,80,0,.35)}
+#paper{mix-blend-mode:overlay;opacity:.22;background-size:1080px 1920px}
+#grain{mix-blend-mode:overlay;opacity:.16;background-size:540px 960px}
+#fade{background:#000}
+</style>
+<script src="lib.js"></script><script src="character.js"></script><script src="timings.js"></script><script src="text.js"></script>
+<script src="scenes/s1_intro.js"></script>
+</head><body><div id="stage"></div>
+<script>
+const stage=document.getElementById('stage');
+for(const s of SCENES) s.init(stage);
+TEXTLAYER.init(stage);
+const paper=document.createElement('div');paper.className='layer';paper.id='paper';paper.style.backgroundImage=`url(${L.makeNoise(540,960,3,40,900)})`;stage.appendChild(paper);
+const grain=document.createElement('div');grain.className='layer';grain.id='grain';grain.style.backgroundImage=`url(${L.makeNoise(540,960,9,90,0)})`;stage.appendChild(grain);
+const fade=document.createElement('div');fade.className='layer';fade.id='fade';stage.appendChild(fade);
+window.render=(t)=>{
+  for(const s of SCENES){const on=t>=s.t0&&t<s.t1+1e-6;s.show(on);if(on)s.update(t-s.t0);}
+  TEXTLAYER.update(t);
+  const f=Math.floor(t*30);grain.style.backgroundPosition=`${(f*137)%540}px ${(f*271)%960}px`;
+  fade.style.opacity=Math.max(0,1-t/0.5, (t-(TIMINGS.duration-1.2))/1.2);
+};
+window.ready=document.fonts.ready.then(()=>{render(0);return true});
+const q=new URLSearchParams(location.search);if(q.has('t'))window.ready.then(()=>render(+q.get('t')));
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>body{margin:0;background:#e9e1cf;font-family:Oswald}h1{margin:0;padding:30px 40px 0;font-size:64px;color:#111}h1 span{color:#e2322b}.n{font-size:28px;fill:#333}</style>
+<script src="character.js"></script></head><body>
+<h1>ПЛАТИНА — <span>МОДЕЛЬ ПЕРСОНАЖА</span></h1>
+<svg id="s" width="2400" height="1900" viewBox="0 0 2400 1900"></svg>
+<script>
+const P=window.Platina;let h='';
+const views=[['front','АНФАС'],['q34','3/4'],['side','ПРОФИЛЬ'],['back','СО СПИНЫ']];
+views.forEach(([v,n],i)=>{h+=`<g transform="translate(${260+i*420} 1150) scale(1)">${P.draw({view:v})}</g><text class="n" x="${260+i*420}" y="1210" text-anchor="middle" font-family="Oswald" font-size="34">${n}</text>`});
+const ex=[['neutral','спокойный'],['smirk','ухмылка'],['surprised','удивление'],['happy','радость'],['sing','поёт'],['closed','глаза закрыты']];
+ex.forEach(([e,n],i)=>{h+=`<g transform="translate(${1920+(i%2)*250} ${560+Math.floor(i/2)*420}) scale(.55)">${P.head({expr:e})}</g><text x="${1920+(i%2)*250}" y="${600+Math.floor(i/2)*420}" text-anchor="middle" font-family="Oswald" font-size="28">${n}</text>`});
+h+=`<g transform="translate(300 1860) scale(.55)">${P.draw({pose:'mic',expr:'sing'})}</g><g transform="translate(720 1860) scale(.55)">${P.draw({pose:'wave',expr:'happy'})}</g><g transform="translate(1140 1860) scale(.55)">${P.draw({pose:'pockets',expr:'smirk'})}</g>`;
+document.getElementById('s').innerHTML=h;
+</script></body></html>
