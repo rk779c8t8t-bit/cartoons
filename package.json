@@ -1,0 +1,12 @@
+{
+  "name": "face-yumorist-animation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vertical 2D music animation for FACE — «Юморист» (02:05–03:05), HTML5 Canvas",
+  "scripts": {
+    "start": "node scripts/serve.mjs 8080",
+    "render": "node scripts/render.mjs output/face_yumorist_1080x1920.mp4",
+    "snap": "node scripts/snap.mjs output/frames"
+  }
+}

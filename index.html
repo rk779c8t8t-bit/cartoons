@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FACE — Юморист · 2D music animation</title>
+<style>
+  @font-face { font-family: Rubik; font-weight: 800; src: url(assets/fonts/rubik-cyrillic-800-normal.woff2) format('woff2'); unicode-range: U+0400-04FF, U+2116; }
+  @font-face { font-family: Rubik; font-weight: 800; src: url(assets/fonts/rubik-latin-800-normal.woff2) format('woff2'); }
+  @font-face { font-family: Rubik; font-weight: 900; src: url(assets/fonts/rubik-cyrillic-900-normal.woff2) format('woff2'); unicode-range: U+0400-04FF, U+2116; }
+  @font-face { font-family: Rubik; font-weight: 900; src: url(assets/fonts/rubik-latin-900-normal.woff2) format('woff2'); }
+  html, body { margin: 0; height: 100%; background: #0b0710; color: #eee; font: 14px system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  canvas { height: calc(100vh - 70px); aspect-ratio: 9 / 16; background: #000; border-radius: 8px; box-shadow: 0 10px 40px #000a; }
+  .bar { display: flex; gap: 10px; align-items: center; width: min(90vw, 600px); }
+  input[type=range] { flex: 1; }
+  button { background: #ff6fc0; border: 0; border-radius: 6px; padding: 6px 14px; font-weight: 700; cursor: pointer; }
+  body.render .bar { display: none; }
+  body.render canvas { height: auto; border-radius: 0; box-shadow: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="bar">
+  <button id="play">▶ Play</button>
+  <input id="seek" type="range" min="0" max="60" step="0.01" value="0" />
+  <span id="time">0.00</span>
+</div>
+<audio id="audio" src="assets/yumorist_fragment.mp3" preload="auto"></audio>
+<script type="module">
+  import { renderFrame } from './src/main.js';
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const audio = document.getElementById('audio');
+  const seek = document.getElementById('seek');
+  const timeEl = document.getElementById('time');
+  const params = new URLSearchParams(location.search);
+
+  await Promise.all(['800', '900'].map((w) => document.fonts.load(`${w} 40px Rubik`, 'Юморист Gold')));
+
+  // API used by scripts/render.mjs for frame-exact export
+  window.__render = (t) => { renderFrame(ctx, t); };
+  window.__ready = true;
+  if (params.has('render')) { document.body.classList.add('render'); }
+
+  let t = parseFloat(params.get('t') || '0');
+  renderFrame(ctx, t);
+  seek.value = t;
+  const loop = () => {
+    if (!audio.paused) {
+      t = audio.currentTime;
+      seek.value = t;
+      timeEl.textContent = t.toFixed(2);
+      renderFrame(ctx, t);
+      if (t >= 60) audio.pause();
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  document.getElementById('play').onclick = () => {
+    if (audio.paused) { audio.currentTime = t; audio.play(); } else audio.pause();
+  };
+  seek.oninput = () => { t = parseFloat(seek.value); audio.currentTime = t; timeEl.textContent = t.toFixed(2); renderFrame(ctx, t); };
+</script>
+</body>
+</html>
