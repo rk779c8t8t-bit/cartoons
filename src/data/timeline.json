@@ -1,0 +1,20 @@
+{
+  "fps": 30,
+  "durationSec": 88,
+  "scenes": {
+    "intro": { "start": 0, "end": 8 },
+    "golden": { "start": 8, "end": 25 },
+    "collapse": { "start": 25, "end": 45.6 },
+    "comeback": { "start": 45.6, "end": 61 },
+    "question": { "start": 61, "end": 78 },
+    "final": { "start": 78, "end": 88 }
+  },
+  "voClips": [
+    { "id": "hook", "srcStart": 0.0, "srcEnd": 10.3, "at": 1.2 },
+    { "id": "golden", "srcStart": 10.3, "srcEnd": 22.4, "at": 12.4 },
+    { "id": "collapse", "srcStart": 22.4, "srcEnd": 42.45, "at": 25.4 },
+    { "id": "comeback", "srcStart": 42.45, "srcEnd": 54.75, "at": 46.2 },
+    { "id": "question", "srcStart": 54.75, "srcEnd": 69.15, "at": 62.0 },
+    { "id": "final", "srcStart": 69.15, "srcEnd": 71.71, "at": 80.0 }
+  ]
+}
