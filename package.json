@@ -6,7 +6,7 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "audio": "python3 scripts/build_audio.py",
-    "render": "remotion render src/index.ts NaviTrailer out/navi-trailer.mp4 --codec=h264 --crf=18 --concurrency=4",
+    "render": "remotion render src/index.ts NaviTrailer out/navi-trailer-raw.mp4 --codec=h264 --crf=18 --concurrency=4 && ffmpeg -y -loglevel error -i out/navi-trailer-raw.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 256k -movflags +faststart out/navi-trailer.mp4",
     "check": "bash scripts/check_output.sh out/navi-trailer.mp4",
     "typecheck": "tsc --noEmit"
   },
