@@ -1,0 +1,57 @@
+{
+  "duration_40_50s": {
+    "pass": true,
+    "value": 46.8
+  },
+  "resolution_1080x1920": {
+    "pass": true,
+    "value": "1080x1920"
+  },
+  "fps_30": {
+    "pass": true,
+    "value": "30/1"
+  },
+  "h264_aac_48k": {
+    "pass": true,
+    "value": "h264/aac/48000"
+  },
+  "no_black_frames": {
+    "pass": true,
+    "value": 0
+  },
+  "audio_present_everywhere": {
+    "pass": true,
+    "value": -26.8
+  },
+  "no_loudness_spikes": {
+    "pass": true,
+    "value": 12.4
+  },
+  "no_clipping": {
+    "pass": true,
+    "value": 0.852
+  },
+  "integrated_loudness_LUFS": {
+    "pass": true,
+    "value": -14.6
+  },
+  "voice_not_truncated": {
+    "pass": true,
+    "value": {
+      "last_voice_end": 45.09,
+      "overlaps": []
+    }
+  },
+  "grandma_line_in_final_mix": {
+    "pass": true,
+    "value": "Молодой человек, вы мне свет загородили."
+  },
+  "narration_intelligible_in_mix": {
+    "pass": true,
+    "value": "Сегодня мы научимся правильно размещать пассажирский бой в дворе обычного многоквартирного дома."
+  },
+  "subtitles_synced": {
+    "pass": true,
+    "value": 26
+  }
+}

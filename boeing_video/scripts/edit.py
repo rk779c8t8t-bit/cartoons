@@ -77,14 +77,13 @@ def text_png(path, text, size, font, y_center, stroke, box_w=980, shadow=True):
     # wrap
     lines = []
     for para in text.split("\n"):
-        words, cur = para.split(), ""
-        for w_ in words:
-            test = (cur + " " + w_).strip()
-            if d.textlength(test, font=f) <= box_w or not cur:
-                cur = test
-            else:
-                lines.append(cur); cur = w_
-        lines.append(cur)
+        words = para.split()
+        if d.textlength(para, font=f) <= box_w or len(words) < 2:
+            lines.append(para); continue
+        # balanced two-line split (no orphan words)
+        best = min(range(1, len(words)), key=lambda k: max(d.textlength(" ".join(words[:k]), font=f),
+                                                            d.textlength(" ".join(words[k:]), font=f)))
+        lines += [" ".join(words[:best]), " ".join(words[best:])]
     lh = int(size * 1.18)
     y = y_center - lh * len(lines) / 2
     if shadow:
@@ -115,7 +114,7 @@ def build_overlays():
         ovs.append((p, x, y, t["start"], t["end"]))
     for i, c in enumerate(chunks):
         p = od / f"sub_{i:02d}.png"
-        x, y = text_png(p, c["text"], 58, FONT_SUB, 1395, 6, box_w=1010)
+        x, y = text_png(p, c["text"], 54, FONT_SUB, 1395, 6, box_w=980)
         ovs.append((p, x, y, c["start"], c["end"]))
     return ovs
 
