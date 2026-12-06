@@ -1,0 +1,122 @@
+[
+  {
+    "scene": "s1_intro",
+    "index": 0,
+    "speaker": "narrator",
+    "text": "Сегодня мы научимся правильно размещать пассажирский Boeing во дворе обычного многоквартирного дома.",
+    "file": "assets/audio/voice/s1_intro_0.wav",
+    "duration": 6.117,
+    "asr": "Сегодня мы научимся правильно размещать пассажирский бонг во дворе обычного многоквартирного дома.",
+    "word_match": 0.917
+  },
+  {
+    "scene": "s2_prepare",
+    "index": 0,
+    "speaker": "narrator",
+    "text": "Для начала необходимо освободить парковочное место.",
+    "file": "assets/audio/voice/s2_prepare_0.wav",
+    "duration": 2.739,
+    "asr": "Для начала необходимо освободить парковочное место.",
+    "word_match": 1.0
+  },
+  {
+    "scene": "s2_prepare",
+    "index": 1,
+    "speaker": "narrator",
+    "text": "Если оно занято соседями, вежливо попросите их переставить автомобили.",
+    "file": "assets/audio/voice/s2_prepare_1.wav",
+    "duration": 4.097,
+    "asr": "Если оно занято соседями, бежь его, попросите их переставить автомобилей.",
+    "word_match": 0.737
+  },
+  {
+    "scene": "s3_position",
+    "index": 0,
+    "speaker": "narrator",
+    "text": "Размещать самолёт рекомендуется параллельно жилому дому.",
+    "file": "assets/audio/voice/s3_position_0.wav",
+    "duration": 3.099,
+    "asr": "Размещать самолет рекомендуется параллельно живому дому.",
+    "word_match": 0.833
+  },
+  {
+    "scene": "s3_position",
+    "index": 1,
+    "speaker": "narrator",
+    "text": "Это позволит сохранить удобный доступ к подъездам и почтовым ящикам.",
+    "file": "assets/audio/voice/s3_position_1.wav",
+    "duration": 3.818,
+    "asr": "это позволит сохранить удобный доступ к подъездам и почтовым ящикам.",
+    "word_match": 1.0
+  },
+  {
+    "scene": "s4_check",
+    "index": 0,
+    "speaker": "narrator",
+    "text": "После установки обязательно проверьте, чтобы крылья не перекрывали окна,",
+    "file": "assets/audio/voice/s4_check_0.wav",
+    "duration": 3.679,
+    "asr": "После установки обязательно проверьте, чтобы крылья не перекрывали в окна.",
+    "word_match": 0.947
+  },
+  {
+    "scene": "s4_check",
+    "index": 1,
+    "speaker": "narrator",
+    "text": "а хвост не мешал проходу жильцов пятого подъезда.",
+    "file": "assets/audio/voice/s4_check_1.wav",
+    "duration": 2.599,
+    "asr": "На хост не мешал проходу жильцов 5-го подъезда.",
+    "word_match": 0.75
+  },
+  {
+    "scene": "s5_fix",
+    "index": 0,
+    "speaker": "narrator",
+    "text": "Если самолёт не помещается,",
+    "file": "assets/audio/voice/s5_fix_0.wav",
+    "duration": 1.856,
+    "asr": "если самолет не помещается.",
+    "word_match": 1.0
+  },
+  {
+    "scene": "s5_fix",
+    "index": 1,
+    "speaker": "narrator",
+    "text": "рекомендуем немного подвинуть соседнюю девятиэтажку.",
+    "file": "assets/audio/voice/s5_fix_1.wav",
+    "duration": 3.261,
+    "asr": "Рекомендуем немного подвинуть соседнюю 9-этажку.",
+    "word_match": 1.0
+  },
+  {
+    "scene": "s6_final",
+    "index": 0,
+    "speaker": "narrator",
+    "text": "Поздравляем! Теперь у вас есть собственное воздушное судно прямо возле дома.",
+    "file": "assets/audio/voice/s6_final_0.wav",
+    "duration": 4.057,
+    "asr": "Теперь у вас есть собственная воздушная сутна прямо возле дома.",
+    "word_match": 0.667
+  },
+  {
+    "scene": "s6_final",
+    "index": 1,
+    "speaker": "narrator",
+    "text": "Не забудьте предупредить управляющую компанию.",
+    "file": "assets/audio/voice/s6_final_1.wav",
+    "duration": 2.727,
+    "asr": "Не забудьте предупредить управляющую компанию.",
+    "word_match": 1.0
+  },
+  {
+    "scene": "s7_grandma",
+    "index": 0,
+    "speaker": "grandma",
+    "text": "Молодой человек! Вы мне свет загородили!",
+    "file": "assets/audio/voice/s7_grandma_0.wav",
+    "duration": 3.187,
+    "asr": "Молодой человек, вы мне свет загородили.",
+    "word_match": 1.0
+  }
+]

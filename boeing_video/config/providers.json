@@ -1,0 +1,43 @@
+{
+  "_comment": "Provider selection. Keys live in .env (see .env.example). If a cloud provider's key is missing, the local fallback is used and main.py reports it.",
+  "tts": {
+    "provider": "piper",
+    "voices": {
+      "narrator": {
+        "piper_model": "models/tts/ru_RU-ruslan-medium.onnx",
+        "length_scale": 1.0,
+        "noise_scale": 0.5,
+        "noise_w": 0.6,
+        "elevenlabs_voice_id": "SET_ME",
+        "post_filter": "highpass=f=70,equalizer=f=140:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.5:g=2,equalizer=f=7500:t=q:w=2:g=-2,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,aecho=0.8:0.5:22:0.06"
+      },
+      "grandma": {
+        "piper_model": "models/tts/ru_RU-irina-medium.onnx",
+        "length_scale": 1.0,
+        "noise_scale": 0.75,
+        "noise_w": 0.9,
+        "elevenlabs_voice_id": "SET_ME",
+        "post_filter": "rubberband=pitch=0.9:tempo=0.95:formant=preserved,tremolo=f=6:d=0.12,highpass=f=160,lowpass=f=7000,equalizer=f=1800:t=q:w=1:g=4,acompressor=threshold=-18dB:ratio=3:makeup=2,aecho=0.8:0.5:28:0.07"
+      }
+    }
+  },
+  "visuals": {
+    "provider": "blender",
+    "_note": "blender = local procedural 3D render (Cycles, CPU). Cloud image/video generators (Gemini/Imagen/Veo, etc.) are not wired because no key was provided; prompts for them are in prompts/scenes/.",
+    "still_samples": 28,
+    "still_size": [
+      1188,
+      2112
+    ],
+    "anim_samples": 12,
+    "anim_size": [
+      576,
+      1024
+    ],
+    "anim_fps": 15
+  },
+  "asr": {
+    "provider": "sherpa-whisper",
+    "model_dir": "models/asr/whisper-small"
+  }
+}

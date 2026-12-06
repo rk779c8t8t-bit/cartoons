@@ -1,0 +1,10 @@
+bpy==5.3.0            # Blender as a Python module (Cycles CPU render), Python 3.13
+piper-tts==1.9.0      # local neural Russian TTS
+sherpa-onnx>=2.0      # offline Whisper for speech QA
+numpy
+scipy
+pillow
+soundfile
+librosa
+mido
+# system packages (apt): ffmpeg fluidsynth fluid-soundfont-gm fonts-montserrat fonts-roboto

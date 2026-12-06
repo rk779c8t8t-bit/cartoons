@@ -1,0 +1,7 @@
+.env
+models/
+assets/videos/frames/
+assets/videos/shots/_concat.mp4
+output/.state.json
+__pycache__/
+*_raw.wav

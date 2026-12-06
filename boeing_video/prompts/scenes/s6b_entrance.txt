@@ -1,0 +1,5 @@
+A resident walks into his entrance, the wing of the Boeing above the parked cars.
+
+Style: Photorealistic cinematic still, vertical 9:16, late-November overcast afternoon in a Russian residential courtyard, grey 9-storey prefabricated panel apartment blocks (P-44 style) with loggias and warm lit windows, wet dark asphalt with puddles reflecting windows, first thin snow patches on dead grass, bare birch trees, parked Lada 2107 sedans and older foreign hatchbacks, soviet playground, green dumpsters. A real Boeing 737-800 (two CFM56 engines, blended winglets, white fuselage, grey belly, navy cheatline, navy tail, registration RA-73418) parked in the courtyard, correct scale (39.5 m long, 35.8 m wingspan). Same aircraft, same yard, same weather and time of day in every shot. Shot on a 35mm cinema camera, natural soft light, muted cold colour grade, subtle film grain. No text, no cartoon look.
+
+Camera (Blender equivalent): loc=[15.5, 7.5, 1.7] target=[9.5, 21, 2.6] lens=24mm
