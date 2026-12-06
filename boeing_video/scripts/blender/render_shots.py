@@ -88,6 +88,8 @@ def main():
         if s["id"] in ("s6a_final_wide", "s6b_entrance", "s7a_window", "s7b_pilot", "s3a_orbit", "s3b_parallel",
                        "s4a_wing_windows", "s4b_engine_car", "s4c_tail_entrance", "s5a_wingtip_B", "s5b_moveB"):
             lada.location = (-200, 0, 0)  # the Lada has left the yard after scene 2
+        for ob in bpy.data.objects:
+            ob.hide_render = ob.name in s.get("hide", [])
         aim(co, s["loc"], s["target"], s["lens"], s.get("focus"), s.get("fstop"))
         if a.mode == "preview":
             scene.render_settings(8, 432, 768)
