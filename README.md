@@ -18,7 +18,9 @@ particles, the duvet slowly sinks where they lay, and the moonlight comes back. 
 on the same side of the bed as in the first shot. Fade to black, with no title card.
 
 Rendered output: `out/the-last-december_9x16.mp4` (H.264 High, ~28 Mbit/s, AAC 320 kbit/s, original
-audio excerpt untouched). Cue sheet and sync notes: [`docs/TIMELINE.md`](docs/TIMELINE.md).
+audio excerpt untouched; ~149 MB, so it is not committed: GitHub's limit is 100 MB).
+The repository includes `out/the-last-december_9x16_web.mp4`, a 14 Mbit/s re-encode of the same master (~73 MB).
+Cue sheet and sync notes: [`docs/TIMELINE.md`](docs/TIMELINE.md).
 
 ---
 
