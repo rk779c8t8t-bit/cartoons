@@ -1,0 +1,10 @@
+node_modules/
+out/frames/
+out/*.tmp*
+.remotion/
+*.log
+out/stills/
+out/bundle/
+out/chunks/
+out/test_*.mp4
+out/final.log

@@ -1,0 +1,27 @@
+{
+  "name": "the-last-december",
+  "version": "1.0.0",
+  "private": true,
+  "description": "THE LAST DECEMBER — cinematic music video for Sombr — Back to Friends (Remotion + Three.js)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "node scripts/render.mjs",
+    "render:test": "node scripts/render.mjs --test",
+    "still": "node scripts/render.mjs --still",
+    "analyze": "python3 tools/analyze_audio.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.300",
+    "@remotion/bundler": "4.0.300",
+    "@remotion/renderer": "4.0.300",
+    "remotion": "4.0.300",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/three": "0.170.0",
+    "typescript": "5.6.3"
+  }
+}
