@@ -2,3 +2,4 @@ data/*.bin
 *.mp3
 *.wav
 *.mp4
+out/
