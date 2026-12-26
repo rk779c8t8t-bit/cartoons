@@ -79,7 +79,7 @@ const G={
  teeth:()=>{const L=[];for(let i=0;i<9;i++){const a=(i-4)*.112;L.push([new THREE.SphereGeometry(1,10,8),M4(Math.sin(a)*.5,0,Math.cos(a)*.5+.17,0,a,0,.036,.052,.026)])}return merge(L)},
 };
 export const G2=k=>once('g'+k,G[k]);
-export const faceTex=()=>FT('fitil');
+export const faceTex=()=>FT('fitil');export const paintOf=k=>FT(k);
 const TT=k=>once('t'+k,TX[k]),FT=k=>once('f'+k,()=>tex(S*2,S*2,x=>{x.scale(2,2);FACES[k](x)}));
 const M=(k,o)=>once('m'+k,()=>mat(typeof o==='function'?o():o));
 // ---------- pose helpers ----------

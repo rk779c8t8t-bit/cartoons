@@ -7,7 +7,7 @@ const srv=http.createServer((q,r)=>{const u=new URL(q.url,'http://x');if(u.pathn
 const [mode,...a]=process.argv.slice(2),W=process.env.W||1080,H=process.env.H||1920,AA=process.env.AA||4;
 const br=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const pg=await br.newPage();
 pg.on('console',m=>{if(/ReadPixels/.test(m.text()))return;if(m.type()==='error'||m.type()==='warning'||process.env.V)console.log('[page]',m.text().slice(0,1500))});pg.on('pageerror',e=>console.log('[err]',e.stack.slice(0,800)));
-await pg.goto(`http://localhost:${srv.address().port}/engine/index.html?w=${W}&h=${H}&aa=${AA}`);await pg.waitForFunction('window.ready',null,{timeout:45000});
+await pg.goto(`http://localhost:${srv.address().port}/engine/index.html?w=${W}&h=${H}&aa=${AA}`);await pg.waitForFunction('window.ready',null,{timeout:70000});
 const t0=Date.now();let n=0;const out=a.at(-1);fs.mkdirSync(out,{recursive:true});
 if(mode==='times')for(const t of a[0].split(',')){await pg.evaluate(async([t,p])=>{renderAt(t);await save(p,.92)},[+t,path.resolve(out,`t${(+t).toFixed(2).padStart(6,'0')}.jpg`)]);n++}
 if(mode==='sheet')for(let i=0;i<+a[1];i++){await pg.evaluate(async([k,i,p])=>{renderSheet(k,i);await save(p,.94)},[a[0],i,path.resolve(out,`${a[0]}_${String(i).padStart(3,'0')}.jpg`)]);n++}
