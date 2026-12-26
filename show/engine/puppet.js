@@ -23,7 +23,7 @@ const FACES={
   x.fillStyle='#1b0c0e';star(x,hx(-.47),hy(-.24),hr(.105),.2,4,.28);x.fill();x.fillStyle='#8f1118';star(x,hx(-.47),hy(-.24),hr(.05),.2,4,.3);x.fill();
   x.strokeStyle='#1b0c0e';x.lineWidth=5;x.beginPath();x.moveTo(hx(-.50),hy(.43));x.lineTo(hx(-.50),hy(.56));x.lineTo(hx(-.42),hy(.585));x.lineTo(hx(-.42),hy(.455));x.stroke();x.fillStyle='#1b0c0e';for(const[a,b]of[[-.515,.43],[-.435,.455]]){x.beginPath();x.ellipse(hx(a),hy(b),9,6,-.4,0,T);x.fill()}
   for(let i=0;i<3;i++){x.beginPath();x.arc(hx(.30+i*.055),hy(-.17-i*.012),6-i,0,T);x.fill()}
-  crack(x,r,.52,.05,-.6,7,3);crack(x,r,-.12,.72,-1.9,6,2.5);crack(x,r,.2,-.78,.9,4,2);grunge(x,S,S,r,70,.22,['60,25,10','30,10,8']);chips(x,r,150,13);x.fillStyle='#120506';for(const s of[-1,1])x.fillRect(hx(s*.31)-6,hy(-.44),12,hy(-1.1)-hy(-.44))},
+  x.strokeStyle='#1b0c0e';x.lineWidth=3;for(let k=0;k<3;k++){x.beginPath();x.moveTo(hx(.58),hy(-.05-k*.045));x.lineTo(hx(.66-k*.012),hy(-.03-k*.045));x.stroke()}x.lineWidth=4;x.beginPath();for(let k=0;k<=8;k++){const a=.56+k*.02;x[k?'lineTo':'moveTo'](hx(-a),hy(.16+(k%2?.035:0)))}x.stroke();crack(x,r,.52,.05,-.6,7,3);crack(x,r,-.12,.72,-1.9,6,2.5);crack(x,r,.2,-.78,.9,4,2);grunge(x,S,S,r,70,.22,['60,25,10','30,10,8']);chips(x,r,150,13);x.fillStyle='#120506';for(const s of[-1,1])x.fillRect(hx(s*.31)-6,hy(-.44),12,hy(-1.1)-hy(-.44))},
  doll(x){const r=rng(5);x.fillStyle='#efe6d6';x.fillRect(0,0,S,S);both(s=>{const c=x.createRadialGradient(hx(s*.42),hy(-.24),0,hx(s*.42),hy(-.24),hr(.2));c.addColorStop(0,'rgba(190,40,50,.7)');c.addColorStop(1,'rgba(190,40,50,0)');x.fillStyle=c;x.fillRect(0,0,S,S);
    const g=x.createRadialGradient(hx(s*.27),hy(.05),hr(.12),hx(s*.27),hy(.05),hr(.27));g.addColorStop(0,'rgba(10,8,12,1)');g.addColorStop(1,'rgba(10,8,12,0)');x.fillStyle=g;x.fillRect(0,0,S,S);stroke(x,[[s*.1,.36],[s*.3,.45],[s*.5,.36]],.012,.004,'#1a1216');
    for(let i=0;i<4;i++)stroke(x,[[s*(.17+i*.07),-.17],[s*(.165+i*.075),-.24]],.008,.003,'#1a1216')});
@@ -80,7 +80,7 @@ const G={
 };
 export const G2=k=>once('g'+k,G[k]);
 export const faceTex=()=>FT('fitil');
-const TT=k=>once('t'+k,TX[k]),FT=k=>once('f'+k,()=>tex(S,S,FACES[k]));
+const TT=k=>once('t'+k,TX[k]),FT=k=>once('f'+k,()=>tex(S*2,S*2,x=>{x.scale(2,2);FACES[k](x)}));
 const M=(k,o)=>once('m'+k,()=>mat(typeof o==='function'?o():o));
 // ---------- pose helpers ----------
 export const P0={x:0,y:0,z:0,rx:0,ry:0,rz:0,sp:[0,0,0],hd:[0,0,0],aL:[.18,.08,0,.25],aR:[.18,.08,0,.25],lL:[.05,0,.06],lR:[.05,0,.06],hL:[0,0,0],hR:[0,0,0],cL:.25,cR:.25,jaw:0,smile:0,lid:.0,eye:[0,0],brow:0};
@@ -128,14 +128,14 @@ export class Puppet{
   // limbs
   const sx=kind==='clown'?.62:.57,metal=kind==='mech';J.a={},J.l={};
   for(const[k,s]of[['L',-1],['R',1]]){const A={};A.sh=grp(J.spine,s*sx,1.2,0);{const b=mesh(G2('ball'),set.joint,A.sh);b.scale.setScalar(.135)}A.sh.rotation.order='ZXY';mesh(G2(metal?'rod':'up'),set.a,A.sh);if(hero){const e=mesh(G2('epau'),gold,J.spine);e.position.set(s*.52,1.35,0);e.rotation.z=-s*.28}
-   A.el=grp(A.sh,0,-.68,0);{const b=mesh(G2('ball'),set.joint,A.el);b.scale.setScalar(.105)}mesh(G2(metal?'rod':'lo'),set.a,A.el);if(!metal)mesh(G2('cuff'),hero?M('collar'):gold,A.el);
+   A.el=grp(A.sh,0,-.68,0);{const b=mesh(G2('ball'),set.joint,A.el);b.scale.setScalar(.105);if(hero)for(const q of[-1,1]){const n=mesh(G2('ball'),gold,A.el);n.position.x=q*.1;n.scale.set(.022,.045,.045)}}mesh(G2(metal?'rod':'lo'),set.a,A.el);if(!metal)mesh(G2('cuff'),hero?M('collar'):gold,A.el);
    A.wr=grp(A.el,0,-.60,0);{const b=mesh(G2('ball'),set.joint,A.wr);b.scale.setScalar(.062)}const hsz=grp(A.wr);hsz.scale.set(s*1.28,1.28,1.28);
    if(hero&&!lo){mesh(G2('palm'),set.hand,hsz);A.f=[];for(let i=0;i<5;i++){const th=i===4,f=[];let p=grp(hsz,th?-.10:(i-1.5)*.057,th?-.10:-.27-(i===1||i===2?.012:0),th?.02:0);p.rotation.order='ZXY';p.rotation.z=th?-.75:(i-1.5)*.07;for(let q=0;q<(th?2:3);q++){const c=q?grp(f[q-1],0,-.092*(i===3?.85:1),0):p;const b=mesh(G2('ball'),dark,c);b.scale.setScalar(.029);mesh(G2('seg'),set.hand,c).scale.set(1,i===3?.85:1,1);f.push(c)}A.f.push(f)}
      // tattoo rings on fingers and hand
      const tk=M('ink',{color:0x1a0d0f,roughness:.5});for(const i of[0,2]){const t=mesh(once('ring',()=>new THREE.TorusGeometry(.0265,.0035,6,18)),tk,A.f[i][0]);t.rotation.x=Math.PI/2;t.position.y=-.045}
      for(const z of[1,-1]){const q=mesh(once('hst',()=>{const s=new THREE.Shape();for(let i=0;i<8;i++){const a=i*Math.PI/4+.2,q=i%2?.018:.055;s[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}return new THREE.ShapeGeometry(s)}),tk,hsz);q.position.set(0,-.15,z*.0445);if(z<0)q.rotation.y=Math.PI}
    }else mesh(G2('hand'),set.hand,hsz);
-   J.a[k]=A;const L={};if(set.l){L.hp=grp(J.pelvis,s*.24,-.06,0);L.hp.rotation.order='ZXY';mesh(G2(metal?'rodL':'th'),set.l,L.hp);L.kn=grp(L.hp,0,-.94,0);{const b=mesh(G2('ball'),set.joint,L.kn);b.scale.setScalar(.135)}mesh(G2(metal?'rodL':'sh'),set.l,L.kn);L.ft=grp(L.kn,0,-.93,0);mesh(G2('shoe'),set.shoe,L.ft);J.l[k]=L}}
+   J.a[k]=A;const L={};if(set.l){L.hp=grp(J.pelvis,s*.24,-.06,0);L.hp.rotation.order='ZXY';mesh(G2(metal?'rodL':'th'),set.l,L.hp);L.kn=grp(L.hp,0,-.94,0);{const b=mesh(G2('ball'),set.joint,L.kn);b.scale.setScalar(.135);if(hero)for(const q of[-1,1]){const n=mesh(G2('ball'),gold,L.kn);n.position.x=q*.13;n.scale.set(.024,.055,.055)}}mesh(G2(metal?'rodL':'sh'),set.l,L.kn);L.ft=grp(L.kn,0,-.93,0);mesh(G2('shoe'),set.shoe,L.ft);J.l[k]=L}}
   this.anchors=[[J.a.L.wr,[0,-.05,0]],[J.a.R.wr,[0,-.05,0]],[H,[-.6,.6,-.1]],[H,[.6,.6,-.1]],[J.spine,[-.5,1.3,-.1]],[J.spine,[.5,1.3,-.1]],[J.a.L.el,[0,0,-.1]],[J.a.R.el,[0,0,-.1]]];if(set.l&&kind!=='doll')this.anchors.push([J.l.L.kn,[0,.05,.13]],[J.l.R.kn,[0,.05,.13]]);
  }
  set(p,t=0){const J=this.J;this.g.position.set(p.x,p.y,p.z);this.g.rotation.set(p.rx,p.ry,p.rz,'YXZ');J.spine.rotation.set(...p.sp,'YXZ');J.neck.rotation.set(p.hd[0]*.3,p.hd[1]*.2,p.hd[2]*.3);J.head.rotation.set(p.hd[0]*.7,p.hd[1]*.8,p.hd[2]*.7,'YXZ');

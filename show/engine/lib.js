@@ -60,7 +60,7 @@ gH=0.;
 {vec3 q=vOP*uWood;float n=texture2D(uN,q.xy*vec2(.33,.08)+q.z*.21).r;
 float g=.5+.5*sin((length(q.xz*vec2(1.,.8)+vec2(1.1,1.7)+(n-.5)*.6)*8.+q.y*.7)*6.283);
 float fb=texture2D(uN,vec2((q.x+q.z*.8)*2.7,q.y*.12)).g;
-float w=g*.4+fb*.6;diffuseColor.rgb*=mix(vec3(.50,.40,.34),vec3(1.16,1.12,1.06),w);gH=w*.006;}
+float w=g*.4+fb*.6;diffuseColor.rgb*=mix(vec3(.44,.33,.26),vec3(1.20,1.14,1.06),w);float kn=texture2D(uN,q.xy*.55+q.z*.4).b;diffuseColor.rgb*=mix(1.,.62,smoothstep(.70,.86,kn));float sc=texture2D(uN,vec2((q.x-q.z)*9.,q.y*.5)).r;diffuseColor.rgb*=.90+.2*sc;gH=w*.007+sc*.002;}
 #else
 {float d=texture2D(uN,vOP.xy*.35+vOP.z*.27).b;diffuseColor.rgb*=1.-uDirt*(1.-smoothstep(.2,.65,d));}
 #endif

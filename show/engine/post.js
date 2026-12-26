@@ -21,10 +21,10 @@ vec2 e=(u-.5);vec3 c=vec3(0.);
 if(dot(blur,blur)+zoom*zoom>1e-7){for(int i=0;i<9;i++){float k=float(i)/8.-.5;c+=S(clamp(u+blur*k-e*zoom*k,.001,.999));}c/=9.;}
 else{vec2 o=e*ca*(1.+6.*vhs);c=S(u);c.r=S(u+o*2.).r;c.b=S(u-o*2.).b;}
 c=mix(c,texture2D(bl,u).rgb,bloom);
-c*=expo;float vg=1.-vig*smoothstep(.35,1.05,length((v-.5)*vec2(1.15,1.25))*1.25);c*=vg;
+c*=expo*(1.+flash*6.*fcol);c+=flash*.10*fcol;float vg=1.-vig*smoothstep(.35,1.05,length((v-.5)*vec2(1.15,1.25))*1.25);c*=vg;
 c=aces(c);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,sat);
 c=pow(c,vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.35);
-c=1.-(1.-c)*(1.-fcol*flash);
+
 float g=h(v*vec2(1.,asp)*1.7+fract(floor(t*30.)*.137));c+=(g-.5)*grain*(1.2-l);
 gl_FragColor=vec4(c*fade,1.);}`,this.u)}
  pass(m,t){this.q.material=m;this.r.setRenderTarget(t);this.r.render(this.s,this.cam)}
