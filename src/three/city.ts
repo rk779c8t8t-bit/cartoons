@@ -116,6 +116,7 @@ export const buildBannerCity = (r: THREE.WebGLRenderer): World => {
   const key2 = new THREE.PointLight("#48b4ff", 900, 70, 1.6); key2.position.set(20, 22, -104); scene.add(key2);
   const rain = inst(new THREE.BoxGeometry(0.02, 1, 0.02), glow("#bfe0ff", 0.9, { transparent: true, opacity: 0.5 }), 500, () => {}); scene.add(rain.mesh);
   return {
+    vertical: (t) => (t < 6.07 ? [1.45, 0, 0.05] : [1.95, 0, 0.12]),
     scene, camera, bloom: [0.15, 0.6, 1.1], exposure: 0.95,
     update: (t) => {
       st.cars(t);
@@ -164,6 +165,7 @@ export const buildBigBoy = (r: THREE.WebGLRenderer): World => {
   const k1 = new THREE.DirectionalLight("#ffe9c4", 3.6); k1.position.set(-30, 40, 60); scene.add(k1);
   const bills = inst(new THREE.PlaneGeometry(1.5, 0.66), new THREE.MeshBasicMaterial({ map: billTex(), side: THREE.DoubleSide }), 170, () => {}); scene.add(bills.mesh);
   return {
+    vertical: () => [1.3, 0, 0.1],
     scene, camera, bloom: [0.14, 0.6, 1.1], exposure: 0.95,
     update: (t) => {
       st.cars(t * 0.8);

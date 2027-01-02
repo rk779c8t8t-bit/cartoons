@@ -17,7 +17,7 @@ const paper = (signed: boolean) => tex(768, 1024, (c) => {
 });
 
 /* ---------- «огромные контракты (cash)» ---------- */
-export const buildContracts = (r: THREE.WebGLRenderer): World => {
+export const buildContracts = (r: THREE.WebGLRenderer, vertical = false): World => {
   const scene = new THREE.Scene(); scene.background = new THREE.Color("#04150c"); scene.fog = new THREE.FogExp2("#06301b", 0.018);
   scene.environment = softboxEnv(r, [{ p: [-6, 7, 5], s: [5, 8], c: "#fff0c8", i: 7 }, { p: [8, 3, 3], s: [2, 10], c: "#ffc63b", i: 7 }, { p: [0, 2, -9], s: [14, 3], c: "#37ff8b", i: 5 }], "#0a2014");
   const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.1, 300);
@@ -32,7 +32,7 @@ export const buildContracts = (r: THREE.WebGLRenderer): World => {
     const g = new THREE.Group(), n = Math.floor(rnd("sn" + i, 5, 17));
     const blocks = new THREE.InstancedMesh(gB, [edge, edge, top, edge, edge, edge], n), straps = new THREE.InstancedMesh(gS, gold, n); const m = new THREE.Matrix4();
     for (let j = 0; j < n; j++) { m.makeRotationY(rnd(`r${i}${j}`, -0.2, 0.2)); m.setPosition(rnd(`x${i}${j}`, -0.12, 0.12), j * 0.56 + 0.28, 0); blocks.setMatrixAt(j, m); straps.setMatrixAt(j, m); }
-    g.add(blocks, straps); const s = i % 2 ? 1 : -1, row = i >> 1; g.position.set(s * (3.8 + (row % 3) * 2.9 + rnd("sx" + i) ), 0, 1 - row * 2.6); scene.add(g); stacks.push(g);
+    g.add(blocks, straps); const s = i % 2 ? 1 : -1, row = i >> 1; g.position.set(s * ((vertical ? 3.1 : 3.8) + (row % 3) * (vertical ? 2.2 : 2.9) + rnd("sx" + i) ), 0, 1 - row * 2.6); scene.add(g); stacks.push(g);
   }
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), std({ color: "#0c2a19", metalness: 0.85, roughness: 0.28 })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
   // герой на троне из контрактов
@@ -44,6 +44,7 @@ export const buildContracts = (r: THREE.WebGLRenderer): World => {
   const bills = inst(new THREE.PlaneGeometry(1.5, 0.66), new THREE.MeshBasicMaterial({ map: billTex(), side: THREE.DoubleSide }), 320, () => {}); scene.add(bills.mesh);
   const dia = inst(diamondGeo(), new THREE.MeshPhysicalMaterial({ color: "#dff4ff", roughness: 0, metalness: 0.35, clearcoat: 1, flatShading: true, emissive: "#6fb8ff", emissiveIntensity: 0.18 }), 46, () => {}); scene.add(dia.mesh);
   return {
+    vertical: () => [1.6, 0, 0.12],
     scene, camera, bloom: [0.13, 0.6, 1.15], exposure: 1.05,
     update: (t) => {
       const a = prog(t, 12.1, 12.34, Ez.outExpo), k2 = prog(t, 12.74, 12.95, Ez.outExpo), c3 = prog(t, 13.44, 13.6, Ez.outExpo), T = t - 13.45;
@@ -53,7 +54,7 @@ export const buildContracts = (r: THREE.WebGLRenderer): World => {
       sheets.set((i, o) => { const y = 12 - ((rnd("py" + i) * 14 + (t - 12) * rnd("pv" + i, 2.5, 6)) % 14); o.position.set(rnd("px" + i, -10, 10) + Math.sin(t * 2 + i) * 0.5, y, rnd("pz" + i, -14, 4)); o.rotation.set(t * rnd("p1" + i, -4, 4), t * rnd("p2" + i, -3, 3), i); });
       // большой подписанный контракт влетает на «контракты»
       big.visible = t > 12.74 && T < 0.1;
-      big.position.set(lerp(9, 3.1, k2), lerp(1, 4.5, k2), lerp(7, 2.4, k2)); big.rotation.set(-0.08, lerp(-2.4, -0.3, k2), lerp(1.2, -0.12, k2) + wobble(t, "bg", 3) * 0.03);
+      big.position.set(lerp(9, vertical ? 2.0 : 3.1, k2), lerp(1, vertical ? 11.2 : 4.5, k2), lerp(7, vertical ? 0.5 : 2.4, k2)); big.rotation.set(-0.08, lerp(-2.4, -0.3, k2), lerp(1.2, -0.12, k2) + wobble(t, "bg", 3) * 0.03);
       for (let i = 0; i < bp.count; i++) bp.setZ(i, Math.sin(bx[i * 3] * 1.3 + t * 9) * 0.09 + Math.cos(bx[i * 3 + 1] * 0.9 - t * 6) * 0.1); bp.needsUpdate = true;
       bills.set((i, o) => {
         if (T < 0) { if (i > 60) { o.scale.setScalar(0); return; } o.position.set(rnd("bx" + i, -9, 9), 12 - ((rnd("by" + i) * 14 + (t - 12) * 6) % 14), rnd("bz" + i, -10, 3)); }

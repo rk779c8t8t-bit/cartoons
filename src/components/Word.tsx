@@ -1,10 +1,22 @@
 import React from "react";
 import { C, F } from "../config/theme";
-import { clamp, E, lerp, prog, useT, wobble } from "./anim";
+import { clamp, E, lerp, prog, useT, useVertical, wobble } from "./anim";
 
 export type Enter = "slam" | "pop" | "left" | "right" | "up" | "down" | "spin" | "stretch" | "depth";
 
+let ruler: CanvasRenderingContext2D | null = null;
+/** Ширина строки при кегле 100 */
+const measure = (text: string, font: string, weight: number) => {
+  ruler ??= document.createElement("canvas").getContext("2d")!;
+  ruler.font = `${weight} 100px ${font}`;
+  return ruler.measureText(text).width;
+};
+/** Полезная ширина вертикального кадра */
+const V_WIDTH = 985;
+
 type Props = {
+  /** раскладка для 9:16: [x, y, желаемый кегль]; кегль сам уменьшится до ширины экрана */
+  v: [number, number, number];
   word: { text: string; at: number };
   /** момент исчезновения */
   out: number;
@@ -18,10 +30,18 @@ type Props = {
 
 /** Кинетическое слово: вход, объём, motion blur по скорости, дрейф, выход. */
 export const Word: React.FC<Props> = ({
-  word, out, x, y, size, enter = "slam", rot = 0, color = C.white, font = F.display, weight = 400, extrude, depth = 14,
+  word, out, x: x0, y: y0, size: size0, v, enter = "slam", rot = 0, color = C.white, font = F.display, weight = 400, extrude, depth = 14,
   outline, upper = true, jitter = 0, exit = "cut", skew = 0, fill, glow, spacing = -0.02, grow = 0.05,
 }) => {
   const t = useT();
+  const vertical = useVertical();
+  let x = x0, y = y0, size = size0, tall = 1;
+  if (vertical) {
+    const w = (measure(upper ? word.text.toUpperCase() : word.text, font, weight) / 100 + word.text.length * spacing + (extrude ? depth * 0.0045 : 0)) * (1 + grow) * (1 + Math.abs(rot) * 0.004 + Math.abs(skew) * 0.006);
+    [x, y] = v;
+    size = Math.min(v[2], V_WIDTH / w);
+    tall = Math.min(1.5, Math.pow(v[2] / size, 0.75)); // длинные слова вытягиваем вверх, чтобы не мельчили
+  }
   const at = word.at - 0.033; // визуальная атака на 2 кадра раньше голоса — глаз видит слово «в удар»
   if (t < at || t >= out) return null;
   const state = (time: number) => {
@@ -70,7 +90,7 @@ export const Word: React.FC<Props> = ({
       )}
       <div style={{
         position: "relative",
-        transform: `rotate(${a.r}deg) rotateX(${a.rx}deg) skewX(${skew}deg) scale(${a.s * a.sx},${a.s * a.sy})`,
+        transform: `rotate(${a.r}deg) rotateX(${a.rx}deg) skewX(${skew}deg) scale(${a.s * a.sx},${a.s * a.sy * tall})`,
       }}>
         {n > 0 && (
           <div style={{

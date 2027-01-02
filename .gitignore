@@ -3,3 +3,4 @@ node_modules/
 *.log
 out/*
 !out/dinasti.mp4
+!out/dinasti-vertical.mp4

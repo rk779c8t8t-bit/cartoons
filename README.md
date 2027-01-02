@@ -9,6 +9,7 @@
 npm install
 npm run studio         # предпросмотр с таймлайном в браузере
 npm run render         # → out/dinasti.mp4
+npm run render:vertical # → out/dinasti-vertical.mp4 (1080×1920, TikTok)
 npm run render:draft   # быстрый черновик 960×540 → out/draft.mp4
 npm run still -- 1.7 4.4 10.1   # отдельные кадры (секунды) → out/stills/
 ```
@@ -31,6 +32,9 @@ npm run still -- 1.7 4.4 10.1   # отдельные кадры (секунды)
 
 **Другая песня:** положите файл в `public/audio`, укажите его в `video.ts`, затем
 `node scripts/voice-envelope.mjs public/audio/файл` (по этой огибающей герой открывает рот) и поправьте `timings.ts`.
+
+**Вертикальная версия 9:16** собирается из тех же сцен и таймингов. Раскладка слов — проп `v={[x, y, кегль]}` в `src/scenes/*.tsx`,
+кадрирование камеры — поле `vertical` в `src/three/*.ts`.
 
 ## Структура
 

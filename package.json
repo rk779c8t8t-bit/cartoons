@@ -6,6 +6,7 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
+    "render:vertical": "node scripts/render.mjs --vertical",
     "render:draft": "node scripts/render.mjs --draft",
     "still": "node scripts/still.mjs",
     "typecheck": "tsc --noEmit"

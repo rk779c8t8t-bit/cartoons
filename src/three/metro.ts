@@ -143,6 +143,7 @@ export const buildMetro = (r: THREE.WebGLRenderer): World => {
   const dust = inst(new THREE.SphereGeometry(0.012, 5, 4), glow("#fff3d8", 1.5), 260, () => {}); scene.add(dust.mesh);
 
   return {
+    vertical: (t) => (t < METRO_CUTS.hall ? [1.35, 0, 0] : t < METRO_CUTS.train ? [1.15, 0, 0.02] : [1.75, -0.42, 0.1]),
     scene, camera, bloom: [0.16, 0.55, 1.15], exposure: 0.8,
     update: (t) => {
       const a = t < METRO_CUTS.hall, b = !a && t < METRO_CUTS.train;

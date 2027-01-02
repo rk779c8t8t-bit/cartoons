@@ -3,6 +3,9 @@ import { Easing, interpolate, random, useCurrentFrame, useVideoConfig } from "re
 /** Абсолютное время ролика в секундах (сцены не сдвигают время). */
 export const useT = () => useCurrentFrame() / useVideoConfig().fps;
 
+/** true в вертикальной композиции */
+export const useVertical = () => { const { width, height } = useVideoConfig(); return height > width; };
+
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 /** Прогресс 0..1 между двумя моментами с easing */

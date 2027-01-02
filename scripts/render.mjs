@@ -1,5 +1,6 @@
 // npm run render            → out/dinasti.mp4 (1920×1080, 60 fps, H.264)
-// node scripts/render.mjs --frames=0-150 → только отрезок, out/part.mp4
+// node scripts/render.mjs --frames=0-150 → только отрезок, out/part-0.mp4
+// npm run render:vertical   → out/dinasti-vertical.mp4 (1080×1920)
 // npm run render:draft      → быстрый черновик 960×540
 import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
@@ -8,10 +9,11 @@ import { browserExecutable, chromiumOptions, makeBundle } from "./common.mjs";
 
 const draft = process.argv.includes("--draft");
 const range = process.argv.find((a) => a.startsWith("--frames="))?.slice(9).split("-").map(Number) ?? null;
-const out = range ? "out/part.mp4" : draft ? "out/draft.mp4" : "out/dinasti.mp4";
+const vertical = process.argv.includes("--vertical");
+const out = range ? `out/part-${range[0]}.mp4` : draft ? "out/draft.mp4" : vertical ? "out/dinasti-vertical.mp4" : "out/dinasti.mp4";
 mkdirSync("out", { recursive: true });
 const serveUrl = await makeBundle();
-const composition = await selectComposition({ serveUrl, id: "Main", browserExecutable, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id: vertical ? "Vertical" : "Main", browserExecutable, chromiumOptions });
 const t0 = Date.now();
 let last = -1;
 await renderMedia({

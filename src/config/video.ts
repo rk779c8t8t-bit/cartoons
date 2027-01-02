@@ -2,6 +2,8 @@
 export const VIDEO = {
   width: 1920,
   height: 1080,
+  /** Вертикальная версия (TikTok / Shorts / Reels) */
+  vertical: { width: 1080, height: 1920 },
   fps: 60,
   /** Длительность в секундах = длительность аудиофрагмента. */
   duration: 13.75,

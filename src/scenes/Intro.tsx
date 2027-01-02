@@ -1,19 +1,27 @@
 import React from "react";
 import { AbsoluteFill, random } from "remotion";
-import { E, clamp, lerp, prog, useT, wobble } from "../components/anim";
+import { E, clamp, lerp, prog, useT, useVertical, wobble } from "../components/anim";
 import { INTRO, SCENES } from "../config/timings";
 import { C, F } from "../config/theme";
 
-const SIZE = 232, DEPTH = 20;
-/** Диагональ удара: слева снизу → направо вверх */
-const A = { x: -120, y: 905 }, B = { x: 2040, y: 175 };
-const ANG = Math.atan2(B.y - A.y, B.x - A.x), LEN = Math.hypot(B.x - A.x, B.y - A.y);
-const yAt = (x: number) => A.y + ((x - A.x) / (B.x - A.x)) * (B.y - A.y);
-const TOP = `polygon(-400px -400px, 2320px -400px, 2320px ${yAt(2320)}px, -400px ${yAt(-400)}px)`;
-const BOT = `polygon(-400px ${yAt(-400)}px, 2320px ${yAt(2320)}px, 2320px 1500px, -400px 1500px)`;
+const DEPTH = 20;
+/** Геометрия удара: слева снизу → направо вверх */
+const geo = (vertical: boolean) => {
+  const W = vertical ? 1080 : 1920, H = vertical ? 1920 : 1080;
+  const A = vertical ? { x: -120, y: 1310 } : { x: -120, y: 905 }, B = vertical ? { x: 1200, y: 610 } : { x: 2040, y: 175 };
+  const yAt = (x: number) => A.y + ((x - A.x) / (B.x - A.x)) * (B.y - A.y);
+  const l = -400, r = W + 400;
+  return {
+    W, H, A, ANG: Math.atan2(B.y - A.y, B.x - A.x), LEN: Math.hypot(B.x - A.x, B.y - A.y),
+    TOP: `polygon(${l}px -400px, ${r}px -400px, ${r}px ${yAt(r)}px, ${l}px ${yAt(l)}px)`,
+    BOT: `polygon(${l}px ${yAt(l)}px, ${r}px ${yAt(r)}px, ${r}px ${H + 420}px, ${l}px ${H + 420}px)`,
+    /** в 9:16 слово на всю ширину и вытянуто по высоте */
+    size: vertical ? 127 : 232, tall: vertical ? 2.7 : 1, half: vertical ? 54 : 47,
+  };
+};
 
 /** Рваный мазок маркера */
-const brush = (seed: string, half: number, n = 46) => {
+const brush = (seed: string, half: number, LEN: number, n = 46) => {
   const up: string[] = [], dn: string[] = [];
   for (let i = 0; i <= n; i++) {
     const k = i / n, x = k * LEN, body = Math.min(1, k * 9 + 0.35) * (1 - Math.pow(k, 5) * 0.55);
@@ -22,13 +30,14 @@ const brush = (seed: string, half: number, n = 46) => {
   }
   return `M${up.join("L")}L${dn.join("L")}Z`;
 };
-const MAIN = brush("m", 47), CORE = brush("c", 15);
 
 const Strike: React.FC<{ p: number; t: number }> = ({ p, t }) => {
-  if (p <= 0) return null;
+  const { W, H, A, ANG, LEN, half } = geo(useVertical());
+  const MAIN = brush("m", half, LEN), CORE = brush("c", 15, LEN);
   const late = t - INTRO.strike;
+  if (p <= 0) return null;
   return (
-    <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
       <defs><clipPath id="wipe"><rect x={-100} y={-400} width={(LEN + 200) * p} height={800} /></clipPath></defs>
       <g transform={`translate(${A.x},${A.y}) rotate(${(ANG * 180) / Math.PI})`}>
         <g clipPath="url(#wipe)">
@@ -51,11 +60,13 @@ const Strike: React.FC<{ p: number; t: number }> = ({ p, t }) => {
   );
 };
 
-const Title: React.FC<{ t: number }> = ({ t }) => (
+const Title: React.FC<{ t: number }> = ({ t }) => {
+  const { size, tall } = geo(useVertical());
+  return (
   <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", perspective: 1500 }}>
     <div style={{
-      display: "flex", fontFamily: F.display, fontSize: SIZE, lineHeight: 1, letterSpacing: "-0.03em", whiteSpace: "pre",
-      transform: `rotateX(${lerp(16, 4, prog(t, 0.4, 1.6))}deg) rotateY(${lerp(-13, 5, prog(t, 0.4, 2.1))}deg) scale(${lerp(0.93, 1.02, prog(t, 0.4, 2.1))})`,
+      display: "flex", fontFamily: F.display, fontSize: size, lineHeight: 1, letterSpacing: "-0.03em", whiteSpace: "pre",
+      transform: `rotateX(${lerp(16, 4, prog(t, 0.4, 1.6))}deg) rotateY(${lerp(-13, 5, prog(t, 0.4, 2.1))}deg) scale(${lerp(0.93, 1.02, prog(t, 0.4, 2.1))}) scaleY(${tall})`,
     }}>
       {INTRO.syllables.map((s, i) => {
         const at = s.at - 0.033, k = prog(t, at, at + 0.14, E.outExpo), on = t >= at, hit = clamp(1 - (t - at) / 0.25);
@@ -69,11 +80,13 @@ const Title: React.FC<{ t: number }> = ({ t }) => (
       })}
     </div>
   </AbsoluteFill>
-);
+  );
+};
 
 /** СЦЕНА 1. «ДИНАСТИ…» → удар → слово разорвано по линии. */
 export const Intro: React.FC = () => {
   const t = useT();
+  const { ANG, TOP, BOT } = geo(useVertical());
   if (t >= SCENES.intro.to + 0.1) return null;
   const p = prog(t, INTRO.strike - 0.017, INTRO.strike + INTRO.strikeDuration);
   const shift = prog(t, INTRO.strike + 0.05, INTRO.strike + 0.16, E.outExpo) * 24;

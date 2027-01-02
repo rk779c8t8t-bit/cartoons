@@ -6,15 +6,15 @@ import { buildCan, buildCar, buildSlice } from "./props";
 import type { World } from "./Stage";
 
 /* ---------- «Салютую Fanta (ха), цвета» ---------- */
-export const buildFanta = (r: THREE.WebGLRenderer): World => {
+export const buildFanta = (r: THREE.WebGLRenderer, vertical = false): World => {
   const scene = new THREE.Scene();
-  const bgU = { t: { value: 0 }, m: { value: 0 } };
+  const bgU = { t: { value: 0 }, m: { value: 0 }, asp: { value: vertical ? 9 / 16 : 16 / 9 } };
   // живой фон: лучи + текущие цветовые волны
   const bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     depthTest: false, depthWrite: false, uniforms: bgU,
     vertexShader: "varying vec2 u; void main(){u=uv;gl_Position=vec4(position.xy,1.,1.);}",
-    fragmentShader: `varying vec2 u; uniform float t,m;
-      void main(){ vec2 p=(u-.5)*vec2(1.777,1.); float a=atan(p.y+.1,p.x), d=length(p+vec2(0.,.1));
+    fragmentShader: `varying vec2 u; uniform float t,m,asp;
+      void main(){ vec2 p=(u-.5)*(asp>1.?vec2(asp,1.):vec2(1.,1./asp)); float a=atan(p.y+.1,p.x), d=length(p+vec2(0.,.1));
       float ray=smoothstep(-.06,.06,sin(a*14.+t*2.2));
       vec3 c=mix(vec3(1.,.2,.0),vec3(1.,.50,.0),ray); c=mix(vec3(1.,.72,.08),c,smoothstep(0.,.75,d));
       float w=sin(p.x*5.+p.y*9.+sin(p.y*6.+t*5.)*1.4-t*9.);
@@ -32,21 +32,22 @@ export const buildFanta = (r: THREE.WebGLRenderer): World => {
   const drops = inst(new THREE.SphereGeometry(1, 18, 14), juice, 260, () => {}); scene.add(drops.mesh);
   const bub = inst(new THREE.SphereGeometry(1, 14, 10), new THREE.MeshPhysicalMaterial({ color: "#fff3d0", transparent: true, opacity: 0.45, roughness: 0.02, clearcoat: 1 }), 130, () => {}); scene.add(bub.mesh);
   return {
+    vertical: () => [1.35, 0, 0.1],
     scene, camera, bloom: [0.07, 0.5, 1.2], exposure: 1,
     update: (t) => {
       bgU.t.value = t; bgU.m.value = prog(t, 9.33, 9.4) ;
       const hit = prog(t, 8.54, 8.72, Ez.outExpo), ha = prog(t, 9.09, 9.18, Ez.outExpo), col = prog(t, 9.34, 9.5, Ez.outExpo);
       // салют банкой: герой слева-снизу поднимает руку
       const up = prog(t, 7.93, 8.2, Ez.back);
-      hero.root.position.set(lerp(-1.3, -2.9, hit) + col * 0.5, lerp(-5.2, -3.1, up) - hit * 0.5, 0);
+      hero.root.position.set(vertical ? lerp(-0.5, -1.15, hit) : lerp(-1.3, -2.9, hit) + col * 0.5, lerp(-5.2, -3.1, up) - hit * 0.5, 0);
       hero.root.rotation.y = lerp(0.1, 0.38, hit);
       hero.pose(t, { armL: [lerp(-0.6, -2.55, up) + Math.sin(t * 18) * 0.06, 0.35, 0.25], armR: [-0.5, 0.55, 1.5 + Math.sin(t * 20) * 0.2], head: [-0.1 - ha * 0.15 * (1 - col), 0.15, -0.08 + ha * 0.14], brow: 0.04 + ha * 0.06 });
       if (t < 8.54) {
         const h = hero.hands[1].getWorldPosition(V()); hero.root.updateMatrixWorld(true); hero.hands[1].getWorldPosition(h);
         can.position.set(h.x + 0.05, h.y + 0.35, h.z + 0.28); can.scale.setScalar(0.72); can.rotation.set(0.1, t * 3, -0.12);
       } else {
-        const s = lerp(0.9, 2.35, hit) * (1 + ha * 0.12 * (1 - col));
-        can.scale.setScalar(s); can.position.set(lerp(0.5, 2.5, hit), lerp(1.5, -0.05, hit) + Math.sin(t * 5) * 0.1, lerp(3, 0.6, hit));
+        const s = lerp(0.9, vertical ? 1.75 : 2.35, hit) * (1 + ha * 0.12 * (1 - col));
+        can.scale.setScalar(s); can.position.set(lerp(0.5, vertical ? 1.75 : 2.5, hit), lerp(1.5, vertical ? 2.1 : -0.05, hit) + Math.sin(t * 5) * 0.1, lerp(3, 0.6, hit));
         can.rotation.set(0.18, t * 2.4 + (1 - hit) * 9, lerp(1.2, -0.24, hit) + ha * 0.16);
       }
       slices.forEach((s, i) => {
@@ -59,8 +60,8 @@ export const buildFanta = (r: THREE.WebGLRenderer): World => {
       drops.set((i, o) => {
         if (T < 0) { o.scale.setScalar(0); return; }
         const a = (i / 260) * Math.PI * 2 * 13.37, sp = rnd("ds" + i, 3, 13), q = 1 - Math.exp(-T * 3.2);
-        o.position.set(2.5 + Math.cos(a) * sp * q * 0.75, -0.9 + Math.sin(a) * sp * q * 0.55 + rnd("du" + i, 0, 3) * q - T * T * 5, rnd("dz" + i, -1, 5) * q);
-        if (o.position.x < -0.6) o.position.z = -2; // не закрываем лицо героя
+        o.position.set((vertical ? 1.6 : 2.5) + Math.cos(a) * sp * q * 0.75, (vertical ? 1.2 : -0.9) + Math.sin(a) * sp * q * 0.55 + rnd("du" + i, 0, 3) * q - T * T * 5, rnd("dz" + i, -1, 5) * q);
+        if (o.position.x < (vertical ? 0.4 : -0.6)) o.position.z = -2; // не закрываем лицо героя
         const k = rnd("dk" + i, 0.04, 0.2) * (i % 11 ? 1 : 1.9); o.scale.set(k, k * (1 + 0.5 * Math.sin(t * 20 + i)), k);
       });
       bub.set((i, o) => { const y = ((rnd("by" + i) * 9 + t * rnd("bv" + i, 1.5, 4)) % 9) - 4.5; o.position.set(rnd("bx" + i, -8, 8) + Math.sin(t * 4 + i) * 0.15, y, rnd("bz" + i, -4, 2)); o.scale.setScalar(rnd("bs" + i, 0.03, 0.13)); });
@@ -95,6 +96,7 @@ export const buildLamba = (r: THREE.WebGLRenderer): World => {
   const smoke = Array.from({ length: 34 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smT, color: "#ffb27a", transparent: true, depthWrite: false })); scene.add(s); return s; });
   const kl = new THREE.DirectionalLight("#ffe7c4", 1.7); kl.position.set(6, 8, 5); scene.add(kl);
   return {
+    vertical: (t) => (t < 10.56 ? [1.95, 0.08, 0.12] : [2.25, 0, 0.1]),
     scene, camera, bloom: [0.15, 0.55, 1.15], exposure: 1.05,
     update: (t) => {
       const two = t >= 10.56;
