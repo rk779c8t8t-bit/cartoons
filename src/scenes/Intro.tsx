@@ -63,7 +63,7 @@ const Title: React.FC<{ t: number }> = ({ t }) => (
         return (
           <div key={i} style={{ position: "relative", opacity: on ? clamp((t - at) / 0.03 + 0.3) : 0, transform: `translateY(${lerp(i % 2 ? 120 : -120, 0, k)}px) scale(${lerp(3.2, 1, k)})`, filter: on && k < 0.9 ? `blur(${(1 - k) * 22}px)` : undefined }}>
             <div style={{ position: "absolute", inset: 0, color: "#2b0507", textShadow: Array.from({ length: DEPTH }, (_, d) => `${(d + 1) * 1.1}px ${(d + 1) * 1.7}px 0 rgb(${120 - d * 4},${8},${14})`).join(",") + `,0 0 90px rgba(255,40,50,${0.25 + hit * 0.6})` }}>{s.text}</div>
-            <div style={{ position: "relative", color: "transparent", background: `linear-gradient(105deg, transparent ${sweep - 14}%, rgba(255,255,255,.95) ${sweep}%, transparent ${sweep + 14}%), linear-gradient(180deg,#ffffff 12%,#d3d7e2 48%,#7d8496 52%,#f4f6fb 86%)`, WebkitBackgroundClip: "text", backgroundClip: "text", filter: hit > 0.02 ? `brightness(${1 + hit * 1.4})` : undefined }}>{s.text}</div>
+            <div style={{ position: "relative", color: "transparent", backgroundImage: `linear-gradient(105deg, transparent ${sweep - 14}%, rgba(255,255,255,.95) ${sweep}%, transparent ${sweep + 14}%), linear-gradient(180deg,#ffffff 12%,#d3d7e2 48%,#7d8496 52%,#f4f6fb 86%)`, WebkitBackgroundClip: "text", backgroundClip: "text", filter: hit > 0.02 ? `brightness(${1 + hit * 1.4})` : undefined }}>{s.text}</div>
           </div>
         );
       })}

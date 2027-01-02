@@ -81,7 +81,7 @@ export const Word: React.FC<Props> = ({
         )}
         <div style={{
           ...base, position: "relative", color: fill ? "transparent" : color,
-          background: fill, WebkitBackgroundClip: fill ? "text" : undefined, backgroundClip: fill ? "text" : undefined,
+          backgroundImage: fill, WebkitBackgroundClip: fill ? "text" : undefined, backgroundClip: fill ? "text" : undefined,
           WebkitTextStroke: outline, paintOrder: "stroke fill",
           textShadow: !extrude && !fill ? `0 ${size * 0.03}px ${size * 0.16}px rgba(0,0,0,.6)${glow ? `,0 0 ${size * 0.2}px ${glow}` : ""}` : undefined,
         }}>{txt}</div>
