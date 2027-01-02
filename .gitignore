@@ -1,0 +1,5 @@
+node_modules/
+.cache/
+*.log
+out/*
+!out/dinasti.mp4

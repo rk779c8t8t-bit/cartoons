@@ -1,0 +1,25 @@
+// npm run render            → out/dinasti.mp4 (1920×1080, 60 fps, H.264)
+// npm run render:draft      → быстрый черновик 960×540
+import { execFileSync } from "node:child_process";
+import { mkdirSync } from "node:fs";
+import { renderMedia, selectComposition } from "@remotion/renderer";
+import { browserExecutable, chromiumOptions, makeBundle } from "./common.mjs";
+
+const draft = process.argv.includes("--draft");
+const out = draft ? "out/draft.mp4" : "out/dinasti.mp4";
+mkdirSync("out", { recursive: true });
+const serveUrl = await makeBundle();
+const composition = await selectComposition({ serveUrl, id: "Main", browserExecutable, chromiumOptions });
+const t0 = Date.now();
+let last = -1;
+await renderMedia({
+  composition, serveUrl, codec: "h264", outputLocation: out, browserExecutable, chromiumOptions,
+  imageFormat: "jpeg", jpegQuality: 96, crf: draft ? 26 : 17, x264Preset: "medium", pixelFormat: "yuv420p", colorSpace: "bt709",
+  audioBitrate: "256k", scale: draft ? 0.5 : 1, concurrency: Number(process.env.CONCURRENCY ?? 4), timeoutInMilliseconds: 180000,
+  onProgress: ({ renderedFrames }) => {
+    const p = Math.floor((renderedFrames / composition.durationInFrames) * 20) * 5;
+    if (p !== last) { last = p; console.log(`${p}%  ${((Date.now() - t0) / 1000).toFixed(0)} c`); }
+  },
+});
+console.log("Готово:", out);
+console.log(execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_name,width,height,r_frame_rate,duration", "-of", "compact", out]).toString());

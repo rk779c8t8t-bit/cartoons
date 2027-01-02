@@ -1,0 +1,29 @@
+{
+  "name": "dinasti-music-animation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Музыкальная анимация «ДИНАСТИ…» на Remotion",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "node scripts/render.mjs",
+    "render:draft": "node scripts/render.mjs --draft",
+    "still": "node scripts/still.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/dela-gothic-one": "^6.0.1",
+    "@fontsource/rubik-wet-paint": "^6.0.1",
+    "@fontsource/unbounded": "^6.0.2",
+    "@remotion/bundler": "^4.0.553",
+    "@remotion/cli": "^4.0.553",
+    "@remotion/renderer": "^4.0.553",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.188.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.553",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2"
+  }
+}
